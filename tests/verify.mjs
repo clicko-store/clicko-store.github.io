@@ -73,13 +73,14 @@ ok(money('1.234')===undefined,'More than 2 decimals rejected');
 
 // Search, filter and sort regression tests from actual embedded product data.
 const dataStart=storefront.indexOf('const products=');
-const dataEnd=storefront.indexOf(';let category=',dataStart);
+const dataEnd=storefront.indexOf(';const categories=',dataStart);
 ok(dataStart>=0&&dataEnd>dataStart,'Product catalog fixture available');
-const fixture=vm.runInNewContext(storefront.slice(dataStart,dataEnd)+';products');
+const catalogSource=storefront.slice(dataStart,dataEnd);
+const fixture=vm.runInNewContext(catalogSource+';products');
 const filterStart=storefront.indexOf('function clickoFilterCatalogItems(');
 const filterEnd=storefront.indexOf('\nfunction draw()',filterStart);
 ok(filterStart>=0&&filterEnd>filterStart,'Unified catalog filter function exists');
-const catalogFilter=vm.runInNewContext(stockCode+storefront.slice(filterStart,filterEnd)+';clickoFilterCatalogItems');
+const catalogFilter=vm.runInNewContext(catalogSource+';'+stockCode+storefront.slice(filterStart,filterEnd)+';clickoFilterCatalogItems');
 const baseFilter={category:'ทั้งหมด',condition:'',availability:'all',sort:'default'};
 const gpro=catalogFilter(fixture,{...baseFilter,query:'G PRO'});
 ok(gpro.length>0&&gpro.every(p=>p.name.toLowerCase().includes('g pro')),'G PRO search finds matching products');
@@ -107,21 +108,18 @@ const controller=storefront.match(/<script id="clicko-catalog-controls-fix">([\s
 ok(Boolean(controller),'Active catalog control script exists');
 const eventFns={};
 const nodes={};
-for(const id of ['q','condition','availability','sort','chips','count']){
+for(const id of ['q','brand','condition','availability','sort','chips','count','catalog-categories']){
  nodes[id]={
   value:'',textContent:id==='count'?'12 รายการ':'',
   addEventListener:(kind,callback)=>{eventFns[id+':'+kind]=callback},
-  contains:()=>true
+  contains:()=>true,
+  querySelector:()=>({focus(){}})
  };
 }
-const appended=[];
-const fakeDocument={
- getElementById:id=>nodes[id]||null,
- createElement:tag=>({tagName:tag,textContent:'',setAttribute(){}}),
- querySelector:()=>({append:node=>appended.push(node)})
-};
+const fakeDocument={getElementById:id=>nodes[id]||null};
+const window={matchMedia:()=>({matches:true,addEventListener(){}})};
 let rendered=0;
-const state={document:fakeDocument,category:'GAMING MOUSE',categories:['ทั้งหมด','GAMING MOUSE'],draw:()=>{rendered++}};
+const state={document:fakeDocument,window,category:'GAMING MOUSE',categories:['ทั้งหมด','GAMING MOUSE'],draw:()=>{rendered++}};
 vm.runInNewContext(controller,state);
 ok(rendered===1,'Filter controller renders initial state');
 nodes.q.value='G PRO';
@@ -133,6 +131,6 @@ eventFns['sort:change']();
 ok(rendered===5,'All three dropdowns redraw products on selection');
 eventFns['chips:click']({target:{closest:()=>({dataset:{cat:'GAMING MOUSE'}})}});
 ok(rendered===6&&state.category==='GAMING MOUSE','Clicking category chip updates category and renders');
-ok(appended.length===1&&appended[0].textContent.includes('G PRO'),'Screen-reader filter status reflects current search');
+ok(storefront.includes('id="count" role="status"'),'Catalog result count is announced to screen readers');
 
 console.log('Clicko QA passed: '+assertions+' checks across '+pages.join(', '));
