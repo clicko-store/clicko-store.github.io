@@ -1125,17 +1125,17 @@ header{background:#fff!important;border-color:#d1edeb!important;box-shadow:0 2px
 .product-detail{color:#293e4a!important}.detail-visual{background:#ecfaff!important}.detail-search{color:#327a9b!important}
 @media(max-width:540px){body{background:#f5fff9!important}.hero{background:linear-gradient(135deg,#51ABF9,#9FEAFD)!important}}
 </style><style id="clicko-spotlight-click-fix-2026">
-#spotlight-products .spotlight-card{position:relative;min-width:0}
-#spotlight-products .spotlight-link{display:flex;flex-direction:column;width:100%;height:100%;text-decoration:none;color:inherit;cursor:pointer;position:relative;z-index:1}
-#spotlight-products .spotlight-link:hover .spotlight-action{text-decoration:underline}
-#spotlight-products .spotlight-link:focus-visible{outline:3px solid #51ABF9;outline-offset:-3px;border-radius:14px}
-#spotlight-products .spotlight-visual{height:176px;flex-shrink:0;overflow:hidden;background:#f1fcff!important}
-#spotlight-products .spotlight-visual img{width:100%;height:100%;object-fit:contain;padding:12px;pointer-events:none}
-#spotlight-products .spotlight-details{display:flex;flex-direction:column;flex:1;gap:5px;padding:13px;background:#fff}
-#spotlight-products .spotlight-name{color:#293e4a!important;font-size:13px;line-height:1.4;min-height:38px}
-#spotlight-products .spotlight-price{color:#247db3!important;font-size:19px}
-#spotlight-products .spotlight-action{color:#286f99!important}
-@media(max-width:680px){#spotlight-products .spotlight-visual{height:130px}#spotlight-products .spotlight-details{padding:10px}#spotlight-products .spotlight-name{font-size:11px}#spotlight-products .spotlight-price{font-size:16px}}
+:is(#spotlight-products,#featured-products) .spotlight-card{position:relative;min-width:0}
+:is(#spotlight-products,#featured-products) .spotlight-link{display:flex;flex-direction:column;width:100%;height:100%;text-decoration:none;color:inherit;cursor:pointer;position:relative;z-index:1}
+:is(#spotlight-products,#featured-products) .spotlight-link:hover .spotlight-action{text-decoration:underline}
+:is(#spotlight-products,#featured-products) .spotlight-link:focus-visible{outline:3px solid #51ABF9;outline-offset:-3px;border-radius:14px}
+:is(#spotlight-products,#featured-products) .spotlight-visual{height:176px;flex-shrink:0;overflow:hidden;background:#f1fcff!important}
+:is(#spotlight-products,#featured-products) .spotlight-visual img{width:100%;height:100%;object-fit:contain;padding:12px;pointer-events:none}
+:is(#spotlight-products,#featured-products) .spotlight-details{display:flex;flex-direction:column;flex:1;gap:5px;padding:13px;background:#fff}
+:is(#spotlight-products,#featured-products) .spotlight-name{color:#293e4a!important;font-size:13px;line-height:1.4;min-height:38px}
+:is(#spotlight-products,#featured-products) .spotlight-price{color:#247db3!important;font-size:19px}
+:is(#spotlight-products,#featured-products) .spotlight-action{color:#286f99!important}
+@media(max-width:680px){:is(#spotlight-products,#featured-products) .spotlight-visual{height:130px}:is(#spotlight-products,#featured-products) .spotlight-details{padding:10px}:is(#spotlight-products,#featured-products) .spotlight-name{font-size:11px}:is(#spotlight-products,#featured-products) .spotlight-price{font-size:16px}}
 </style><style id="clicko-white-black-red-2026">
 /* Clicko: clean gaming palette. Last theme override, no changes to product logic. */
 :root{color-scheme:light;--ink:#171717!important;--blue:#D90429!important;--muted:#626262!important;--stroke:#E5E5E5!important;--surface:#fff!important;--clicko-navy:#111111!important;--clicko-blue:#D90429!important;--clicko-ice:#FCE8EC!important;--clicko-bg:#F6F6F6!important;--clicko-white:#fff!important;--clicko-red:#D90429;--clicko-red-dark:#A60321}
@@ -1202,11 +1202,11 @@ header{background:#fff!important;border-bottom:1px solid #E7E7E7!important;box-s
 .card .tag:not(.sold):not(.reserved){background:#FCE8EC!important;color:#BA0021!important}
 .price,.card .price,.spotlight-price,.detail-price{color:#D90429!important}
 .search:focus,.filter:focus{border-color:#D90429!important;outline-color:#D90429!important}
-.pic,#spotlight-products .spotlight-visual{background:#F8F8F8!important}
-#spotlight-products .spotlight-details{background:#fff!important}
-#spotlight-products .spotlight-name{color:#171717!important}
-#spotlight-products .spotlight-price,#spotlight-products .spotlight-action{color:#D90429!important}
-#spotlight-products .spotlight-link:focus-visible{outline-color:#D90429!important}
+.pic,:is(#spotlight-products,#featured-products) .spotlight-visual{background:#F8F8F8!important}
+:is(#spotlight-products,#featured-products) .spotlight-details{background:#fff!important}
+:is(#spotlight-products,#featured-products) .spotlight-name{color:#171717!important}
+:is(#spotlight-products,#featured-products) .spotlight-price,:is(#spotlight-products,#featured-products) .spotlight-action{color:#D90429!important}
+:is(#spotlight-products,#featured-products) .spotlight-link:focus-visible{outline-color:#D90429!important}
 .shortcut-icon,.highlight-icon{background:#FCE8EC!important}
 .spotlight-visual{background:#F8F8F8!important}
 .clicko-mobile-nav a{background:#FCE8EC!important;border-color:#F2CDD4!important;color:#A60321!important}
@@ -1740,6 +1740,9 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
 <button class="ghost" type="button" data-home-step="1" aria-label="สไลด์ถัดไป">›</button>
 <button class="ghost" type="button" data-home-rotation aria-label="หยุดสไลด์อัตโนมัติ">พัก</button>
 </div>
+</section><section class="spotlight" aria-labelledby="featured-heading" hidden>
+ <div class="shop-head"><div><h2 id="featured-heading">สินค้าแนะนำ<span>.</span></h2></div><a href="#catalog">ดูทั้งหมด ↗</a></div>
+ <div class="spotlight-grid" id="featured-products"></div>
 </section><section class="spotlight" aria-label="สินค้าเข้าใหม่จากรายการพร้อมขาย"><div class="shop-head"><div><span class="shop-overline">NEW ARRIVALS</span><h2>สินค้าเข้าใหม่<span>.</span></h2><p>เรียงตามวันที่เพิ่มสินค้าในระบบล่าสุด · เฉพาะสินค้าพร้อมขาย</p></div><a href="#catalog">ดูทั้งหมด ↗</a></div><div class="spotlight-grid" id="spotlight-products"></div></section><section class="catalog-area" id="catalog"><div class="catalog-heading"><div><span class="catalog-kicker">FIND YOUR GEAR</span><h2>เลือกซื้อสินค้า<span>.</span></h2></div><div class="catalog-stats"><div><strong id="stat-total">154</strong><small>สินค้าทั้งหมด</small></div><div><strong id="stat-available">—</strong><small>พร้อมขาย</small></div></div></div><div class="catalog-layout">
 <aside class="catalog-sidebar" aria-label="ค้นหา กรอง และเลือกหมวดสินค้า">
 <div class="catalog-sidebar-filters"><div class="bar"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="q" class="search" type="search" autocomplete="off" aria-label="ค้นหาสินค้า" placeholder="ค้นหาสินค้า รุ่น หรือแบรนด์..."></div><select id="brand" class="filter" aria-label="เลือกแบรนด์"><option value="">ทุกแบรนด์</option></select><select id="condition" class="filter" aria-label="ประเภทสินค้า"><option value="">มือ 1 + มือ 2</option><option value="มือ1">มือ 1</option><option value="มือ2">มือ 2</option></select><select id="availability" class="filter" aria-label="สถานะสินค้า"><option value="available">พร้อมขาย</option><option value="reserved">จองแล้ว</option><option value="all">ทุกสถานะ</option><option value="sold">ขายแล้ว</option></select><select id="sort" class="filter" aria-label="เรียงสินค้า"><option value="default">มาใหม่ล่าสุด</option><option value="low">ราคาต่ำ → สูง</option><option value="high">ราคาสูง → ต่ำ</option></select><button type="button" id="reset-filters" class="reset-filters" title="ล้างตัวกรอง">ล้างตัวกรอง</button></div></div>
@@ -2094,20 +2097,28 @@ clickoLoadAdminRows();
 </script><script id="clicko-shop-discovery">
 (function(){
  const spotlight=document.getElementById('spotlight-products');
+ const featured=document.getElementById('featured-products');
+ const featuredCategories=['GAMING MOUSE','KEYBOARD','MONITOR & ACCESSORIES','PC PARTS'];
  const symbols={'GAMING MOUSE':'◉','KEYBOARD':'⌨','MONITOR & ACCESSORIES':'▣','AUDIO':'♫'};
  function renderSpotlight(){
-  if(!spotlight)return;
-  if(!clickoInventoryVerified){spotlight.closest('.spotlight').hidden=true;return;}
-  const selected=products.filter(p=>clickoCanOrder(p)&&typeof p.price==='number'&&p.price>0).sort((a,b)=>(Date.parse(b.created_at||'')||0)-(Date.parse(a.created_at||'')||0)||String(b.id).localeCompare(String(a.id))).slice(0,4);
-  spotlight.innerHTML=selected.map(p=>{
+  const available=products.filter(p=>clickoCanOrder(p)&&Number.isFinite(p.price)&&p.price>0)
+   .sort((a,b)=>(Date.parse(b.created_at||'')||0)-(Date.parse(a.created_at||'')||0)||String(b.id).localeCompare(String(a.id)));
+  const picks=featuredCategories.map(category=>available.find(p=>p.category===category&&p.image)
+   ||available.find(p=>p.category===category)).filter(Boolean);
+  picks.push(...available.filter(p=>!picks.includes(p)).slice(0,4-picks.length));
+  renderCards(featured,picks);
+  renderCards(spotlight,available.slice(0,4));
+ }
+ function renderCards(grid,selected){
+  grid.innerHTML=selected.map(p=>{
    const used=p.condition==='มือ2'||p.condition==='มือ 2';
    return '<article class="spotlight-card"><a class="spotlight-link" href="?product='+encodeURIComponent(p.id)+'" data-sku="'+esc(p.id)+'" aria-label="ดูรายละเอียด '+esc(p.name)+'"><div class="spotlight-visual">'+'<span class="spotlight-placeholder" aria-hidden="true">'+(symbols[p.category]||'▦')+'</span>'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<small class="'+(used?'spotlight-used':'spotlight-new')+'">'+(used?'มือ 2':'มือ 1')+'</small></div><div class="spotlight-details"><span class="spotlight-cat">'+esc(p.category)+'</span><span class="spotlight-name">'+esc(p.name)+'</span><span class="spotlight-price">฿'+p.price.toLocaleString('th-TH')+'</span><span class="spotlight-action">ดูรายละเอียดสินค้า ↗</span></div></a></article>';
   }).join('');
-  spotlight.closest('.spotlight').hidden=selected.length===0;
+  grid.closest('.spotlight').hidden=selected.length===0;
  }
- spotlight.addEventListener('click',e=>{
+ function openSpotlightProduct(e){
   const link=e.target.closest('a.spotlight-link[data-sku]');
-  if(!link||!spotlight.contains(link)||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(!link||!e.currentTarget.contains(link)||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
   try{
     openProductDetail(link.dataset.sku);
@@ -2116,7 +2127,9 @@ clickoLoadAdminRows();
     console.error('Clicko spotlight detail error:',error);
     window.location.assign(link.href);
   }
- });
+ }
+ spotlight.addEventListener('click',openSpotlightProduct);
+ featured.addEventListener('click',openSpotlightProduct);
  // Deep links also open details when users follow a product URL or reload.
  const requestedSku=new URLSearchParams(window.location.search).get('product');
  if(requestedSku){
@@ -2964,21 +2977,21 @@ header .top .navbar-toggle{display:none;font-size:23px;border:1px solid #dce4ee;
  header .top .top-actions :is(.clicko-header-chat,.clicko-mobile-group,.contact-phone,.contact){display:none!important}
 }
 </style><style id="clicko-arrival-card-layout">
-#spotlight-products .spotlight-card{overflow:hidden;border-radius:16px!important}
-#spotlight-products .spotlight-link:focus-visible{outline:2px solid #1769e9;outline-offset:-3px}
-#spotlight-products .spotlight-visual{height:clamp(158px,14vw,208px)!important;flex:0 0 auto!important;position:relative;background:#f6f8fb!important;border-bottom:1px solid #e8edf4}
-#spotlight-products .spotlight-visual img{position:absolute;inset:0;min-width:0;min-height:0;padding:32px 12px 10px!important;object-fit:contain!important;background:#f6f8fb!important}
-#spotlight-products .spotlight-visual small{z-index:1;border:0!important;color:#fff!important;font-size:11px}
-#spotlight-products .spotlight-visual .spotlight-new{background:#155ec9!important}
-#spotlight-products .spotlight-visual .spotlight-used{background:#273549!important}
-#spotlight-products .spotlight-details{padding:14px!important;gap:7px!important}
-#spotlight-products .spotlight-name{overflow-wrap:anywhere}
-#spotlight-products .spotlight-price{font-size:23px!important;font-variant-numeric:tabular-nums}
-#spotlight-products .spotlight-action{background:#edf4ff;border-radius:9px;padding:8px!important;min-height:36px;display:grid;place-items:center;text-align:center}
+:is(#spotlight-products,#featured-products) .spotlight-card{overflow:hidden;border-radius:16px!important}
+:is(#spotlight-products,#featured-products) .spotlight-link:focus-visible{outline:2px solid #1769e9;outline-offset:-3px}
+:is(#spotlight-products,#featured-products) .spotlight-visual{height:clamp(158px,14vw,208px)!important;flex:0 0 auto!important;position:relative;background:#f6f8fb!important;border-bottom:1px solid #e8edf4}
+:is(#spotlight-products,#featured-products) .spotlight-visual img{position:absolute;inset:0;min-width:0;min-height:0;padding:32px 12px 10px!important;object-fit:contain!important;background:#f6f8fb!important}
+:is(#spotlight-products,#featured-products) .spotlight-visual small{z-index:1;border:0!important;color:#fff!important;font-size:11px}
+:is(#spotlight-products,#featured-products) .spotlight-visual .spotlight-new{background:#155ec9!important}
+:is(#spotlight-products,#featured-products) .spotlight-visual .spotlight-used{background:#273549!important}
+:is(#spotlight-products,#featured-products) .spotlight-details{padding:14px!important;gap:7px!important}
+:is(#spotlight-products,#featured-products) .spotlight-name{overflow-wrap:anywhere}
+:is(#spotlight-products,#featured-products) .spotlight-price{font-size:23px!important;font-variant-numeric:tabular-nums}
+:is(#spotlight-products,#featured-products) .spotlight-action{background:#edf4ff;border-radius:9px;padding:8px!important;min-height:36px;display:grid;place-items:center;text-align:center}
 @media(max-width:700px){
- #spotlight-products .spotlight-visual{height:clamp(115px,35vw,158px)!important}
- #spotlight-products .spotlight-details{padding:10px!important}
- #spotlight-products .spotlight-price{font-size:19px!important}
+ :is(#spotlight-products,#featured-products) .spotlight-visual{height:clamp(115px,35vw,158px)!important}
+ :is(#spotlight-products,#featured-products) .spotlight-details{padding:10px!important}
+ :is(#spotlight-products,#featured-products) .spotlight-price{font-size:19px!important}
 }
 
 </style><style id="clicko-pickup-styles">
