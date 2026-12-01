@@ -198,7 +198,6 @@ header .top .clicko-header-cart {
 #clicko-cart :is(button, a, textarea):focus-visible { outline:2px solid #1866d4; outline-offset:2px; }
 @media (max-width:700px) {
  header .top .clicko-header-cart { display:none; }
- body .clicko-mobile-bottom { grid-template-columns:repeat(6, minmax(0, 1fr)); }
  body .clicko-mobile-bottom .clicko-mobile-cart { color:#15468c!important; }
  #clicko-cart { margin:auto auto 0; width:100%; max-height:calc(100dvh - 12px); border-radius:18px 18px 0 0; }
  #clicko-cart > :last-child:not([hidden]) { padding-bottom:calc(13px + env(safe-area-inset-bottom, 0px)); }
