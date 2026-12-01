@@ -1,13 +1,13 @@
 /* CLICKO progressive product detail tools. No writes to inventory or orders. */
 (function(){
 'use strict';
-const fb='https://www.facebook.com/sippavit.gomarn/';
 const style=document.createElement('style');
 style.textContent=`
-.clicko-detail-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.clicko-detail-tools button,.clicko-detail-tools a{flex:1;min-width:135px;text-align:center;display:grid;place-items:center;padding:12px;border-radius:11px;border:1px solid #b7d4f5;background:#f3f8ff;color:#123d70;font:700 13px system-ui;text-decoration:none;cursor:pointer}
-.clicko-detail-tools .primary{background:#087af1;color:white;border-color:#087af1}
-.clicko-detail-tools .tool-feedback{flex-basis:100%;font-size:12px;color:#315c80}
+.clicko-detail-inquiry{display:grid;justify-items:start;gap:6px;margin-top:12px}
+.clicko-detail-inquiry button{min-height:44px;padding:8px 12px;border:1px solid #dce5ef;border-radius:9px;background:#fff;color:#19324c;font:inherit;font-size:13px;cursor:pointer}
+.clicko-detail-inquiry .tool-feedback{font-size:12px;color:#315c80}
+.clicko-detail-inquiry .tool-feedback:empty{display:none}
+.clicko-detail-inquiry textarea{width:100%;min-height:72px;font:inherit}
 .clicko-zoom-dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#101820;border-radius:14px}
 .clicko-zoom-dialog::backdrop{background:#000c}
 .clicko-zoom-dialog img{display:block;max-width:94vw;max-height:85vh;object-fit:contain}
@@ -21,29 +21,38 @@ const zoomImg=document.createElement('img');zoomImg.alt='ภาพสินค�
 const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','ปิดรูปภาพ');close.onclick=()=>zoom.close();
 zoom.append(zoomImg,close);document.body.append(zoom);
 zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
-function productForDialog(){
- const node=document.querySelector('#product-detail .clicko-detail-id');if(!node||typeof products==='undefined')return null;
- const sku=(node.textContent||'').match(/CLK-[A-Za-z0-9_-]+/);
- return sku?products.find(p=>String(p.id)===sku[0]):null;
-}
 function tools(){
  const dialog=document.getElementById('product-detail');
- if(!dialog||!dialog.open)return;
+ if(!dialog?.open)return;
  const content=document.getElementById('detail-content'),visual=document.getElementById('detail-visual');
- const p=productForDialog();if(!p||!content||content.querySelector('.clicko-detail-tools'))return;
- const group=document.createElement('div');group.className='clicko-detail-tools';
- const copy=document.createElement('button');copy.type='button';copy.textContent='คัดลอกข้อความสอบถาม';
- const chat=document.createElement('a');chat.href=fb;chat.target='_blank';chat.rel='noopener noreferrer';chat.className='primary';chat.textContent='เปิด Facebook เพื่อสอบถาม';
- const feedback=document.createElement('span');feedback.className='tool-feedback';feedback.setAttribute('role','status');
- const price=Number.isFinite(p.price)?p.price.toLocaleString('th-TH')+' บาท':'สอบถามราคา';
- const msg='สวัสดีครับ สนใจสินค้า '+p.name+' (รหัส '+p.id+') ราคา '+price+' สถานะ '+(p.stock_status||'สอบถามร้าน')+' รบกวนเช็กสต๊อกและรายละเอียดให้หน่อยครับ';
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg);feedback.textContent='คัดลอกแล้ว นำไปวางในแชทได้เลย';}catch(e){feedback.textContent='คัดลอกอัตโนมัติไม่ได้ กรุณาเลือกข้อความด้วยตนเอง';const area=document.createElement('textarea');area.value=msg;area.readOnly=true;group.append(area);area.focus();area.select();}};
- group.append(copy,chat,feedback);content.append(group);
- if(visual&&!visual.dataset.clickoZoomBound){
+ if(!visual.dataset.clickoZoomBound){
   visual.dataset.clickoZoomBound='1';
   visual.addEventListener('click',e=>{const img=e.target.closest('img.clicko-main-photo');if(!img)return;zoomImg.src=img.currentSrc||img.src;zoomImg.alt=img.alt;zoom.showModal()});
   visual.style.cursor='zoom-in';
  }
+ if(content.querySelector('.clicko-detail-inquiry'))return;
+ const product=products.find(p=>String(p.id)===dialog.dataset.productSku);
+ if(!product)return;
+ const group=document.createElement('div');group.className='clicko-detail-inquiry';
+ const copy=document.createElement('button');copy.type='button';copy.textContent='คัดลอกข้อความสอบถามสินค้านี้';
+ const feedback=document.createElement('span');feedback.className='tool-feedback';feedback.setAttribute('role','status');
+ const price=Number.isFinite(product.price)?product.price.toLocaleString('th-TH')+' บาท':'สอบถามราคา';
+ const message='สวัสดีครับ สนใจสินค้า '+product.name+' (รหัส '+product.id+') ราคา '+price+' รบกวนเช็กสต็อกและรายละเอียดให้หน่อยครับ';
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(message);
+   feedback.textContent='คัดลอกแล้ว วางข้อความใน Messenger ได้เลยครับ';
+  }catch(_){
+   feedback.textContent='เลือกคัดลอกข้อความด้านล่างเพื่อส่งใน Messenger ครับ';
+   let area=group.querySelector('textarea');
+   if(!area){
+    area=document.createElement('textarea');area.value=message;area.readOnly=true;
+    area.setAttribute('aria-label','ข้อความสอบถามสินค้า');group.append(area);
+   }
+   area.focus();area.select();
+  }
+ };
+ group.append(copy,feedback);content.append(group);
 }
 function badges(){
  if(typeof products==='undefined')return;

@@ -10,6 +10,10 @@
  const prepare = document.getElementById('cart-prepare');
  const messageBlock = document.getElementById('cart-message-block');
  const message = document.getElementById('cart-message');
+ const copy = document.getElementById('cart-copy');
+ const copyLabel = document.getElementById('cart-copy-label');
+ const copyFeedback = document.getElementById('cart-copy-feedback');
+ const chat = document.getElementById('cart-chat');
  const formatter = new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB', maximumFractionDigits: 2 });
  const money = value => formatter.format(value);
  const validPrice = value => Number.isFinite(value) && value >= 0;
@@ -112,7 +116,9 @@
  function clearMessage() {
   messageBlock.hidden = true;
   message.value = '';
-  document.getElementById('cart-copy').textContent = 'คัดลอกข้อความ';
+  copyLabel.textContent = 'คัดลอกข้อความขอจอง';
+  copyFeedback.textContent = '';
+  delete messageBlock.dataset.copied;
  }
 
  function showMessage(items) {
@@ -125,7 +131,7 @@
    'รบกวนยืนยันสต็อกและแจ้งยอดชำระหรือรายละเอียดนัดรับให้ด้วยครับ'
   ].join('\n');
   messageBlock.hidden = false;
-  document.getElementById('cart-copy').focus();
+  copy.focus();
  }
 
  async function checkStock(wantsMessage) {
@@ -225,22 +231,27 @@
  });
 
  prepare.addEventListener('click', () => checkStock(true));
- document.getElementById('cart-copy').addEventListener('click', async event => {
-  const button = event.currentTarget;
+ copy.addEventListener('click', async () => {
+  const text = message.value;
+  const activeMessage = () => dialog.open && !messageBlock.hidden && message.value === text;
+  let copied = false;
   try {
-   await navigator.clipboard.writeText(message.value);
-   button.textContent = 'คัดลอกแล้ว ✓';
+   await navigator.clipboard.writeText(text);
+   copied = true;
   } catch (_) {
+   if (!activeMessage()) return;
    message.focus();
    message.select();
-   let copied = false;
    try { copied = document.execCommand('copy'); } catch (_) {}
-   if (copied) {
-    button.textContent = 'คัดลอกแล้ว ✓';
-   } else {
-    button.textContent = 'คัดลอกข้อความ';
-    feedback.textContent = 'กรุณาคัดลอกข้อความที่เลือกไว้ด้วยตัวเองครับ';
-   }
+  }
+  if (!activeMessage()) return;
+  if (copied) {
+   copyLabel.textContent = 'คัดลอกแล้ว ✓';
+   messageBlock.dataset.copied = 'true';
+   copyFeedback.textContent = 'คัดลอกแล้วครับ เปิด Messenger แล้ววางข้อความเพื่อส่งให้ร้าน';
+   chat.focus();
+  } else {
+   copyFeedback.textContent = 'คัดลอกข้อความที่เลือกไว้ด้วยตัวเอง แล้วเปิด Messenger ครับ';
   }
  });
  document.getElementById('cart-close').addEventListener('click', () => dialog.close());

@@ -1398,7 +1398,7 @@ header{background:#fff!important;border-bottom:1px solid #E7E7E7!important;box-s
 #catalog #clicko-new-arrivals{display:none!important}
 #catalog .bar{margin-top:0!important}
 #catalog .clicko-mobile-filter-open{margin-top:0!important}
-</style><link rel="stylesheet" href="./mobile-polish.css?v=20261112"><link rel="stylesheet" href="./storefront-cart.css"><script defer src="./storefront-cart.js"></script><script defer src="./storefront-image-performance.js?v=20261112"></script><script defer src="./mobile-product-tools.js?v=20261112"></script><style id="clicko-final-v1-monochrome-home">
+</style><link rel="stylesheet" href="./mobile-polish.css?v=20261112"><link rel="stylesheet" href="./storefront-cart.css?v=2"><script defer src="./storefront-cart.js?v=2"></script><script defer src="./storefront-image-performance.js?v=20261112"></script><script defer src="./mobile-product-tools.js?v=2"></script><style id="clicko-final-v1-monochrome-home">
 /* CLICKO Final V1: monochrome storefront, retaining all existing markup and behavior */
 :root{--ink:#171717!important;--blue:#222!important;--stroke:#e4e4e4!important;--muted:#737373!important;--surface:#fff!important;--accent:#171717!important;color-scheme:light!important}
 html,body{background:#f7f7f7!important;color:#171717!important}
@@ -1843,6 +1843,8 @@ function openProductDetail(id){
  '<div class="clicko-detail-id">รหัสสินค้า: '+esc(p.id)+'</div>'+
  '<div class="clicko-detail-price-label">ราคาสินค้า</div>'+
  '<div class="detail-price">'+(sold?'ขายแล้ว':price)+'</div>'+
+ '<div class="clicko-detail-purchase">'+clickoCartButton(p)+
+ '<a class="clicko-detail-chat" data-chat-sku="'+esc(p.id)+'" href="https://m.me/sippavit.gomarn" target="_blank" rel="noopener noreferrer">แชตถามร้าน <span aria-hidden="true">↗</span></a></div>'+
  '<div class="clicko-detail-heading">ข้อมูลสินค้า</div>'+
  '<dl class="clicko-detail-fields">'+detailField('หมวดหมู่',p.category)+detailField('ประเภท',p.sub&&p.sub!==p.category?p.sub:'ไม่ระบุ')+detailField('สภาพ',p.condition)+detailField('ประกัน',clickoWarrantyLabel(p))+'</dl>'+
  '<div class="clicko-detail-heading">สเปกและรายละเอียด</div>'+
@@ -1850,9 +1852,8 @@ function openProductDetail(id){
  '<div class="clicko-detail-heading">สภาพสินค้า / อุปกรณ์ที่มี</div>'+
  '<p class="clicko-detail-description">'+esc(note||'ยังไม่มีรายละเอียดเพิ่มเติม กรุณาสอบถามสภาพและอุปกรณ์กับร้าน')+'</p>'+
  '<div class="clicko-detail-photo-note">'+(gallery.length&&!clickoIsManufacturerPhoto(p)?'มีรูปสินค้าประกอบ '+gallery.length+' รูป · กรุณาตรวจสอบสภาพจริงก่อนซื้อ':clickoIsManufacturerPhoto(p)?'รูปจากผู้ผลิตใช้เพื่ออ้างอิงรุ่นเท่านั้น ไม่ใช่ภาพสภาพสินค้าจริง':'ยังไม่มีรูปสินค้าจริงที่ยืนยันแล้ว กรุณาขอรูปจากร้าน')+'</div>'+
- '<div class="clicko-detail-purchase">'+clickoCartButton(p)+
- (sold?'<span class="detail-cta" aria-disabled="true">ขายแล้ว</span>':(reserved?'<span class="detail-cta" aria-disabled="true">จองแล้ว · งดรับคำสั่งซื้อ</span>':(clickoCanOrder(p)?'<button type="button" class="detail-cta clicko-order-btn" data-order-sku="'+esc(p.id)+'">แชตถามร้าน ↗</button>':'<a class="detail-cta" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sippavit.gomarn/">สอบถามสต๊อกล่าสุดกับร้าน ↗</a>')))+ '</div>'+
  '<p class="clicko-detail-disclaimer">ราคา สต๊อก สภาพจริง และอุปกรณ์ที่ได้รับ โปรดยืนยันกับร้านก่อนชำระเงิน</p>';
+ detailDialog.dataset.productSku=String(p.id);
  detailDialog.showModal();
 }
 grid.addEventListener('click',e=>{
@@ -1918,13 +1919,14 @@ draw();</script>
   <ul id="cart-items" class="clicko-cart-items" aria-label="สินค้าในตะกร้า"></ul>
   <p id="cart-feedback" role="status"></p>
   <div id="cart-message-block" hidden>
-   <label for="cart-message">ข้อความขอจอง</label>
-   <textarea id="cart-message" rows="6" readonly></textarea>
-   <p>คัดลอกข้อความ แล้วเปิด Messenger เพื่อวางและส่งให้ร้านครับ</p>
    <div class="clicko-cart-actions">
-    <button type="button" id="cart-copy">คัดลอกข้อความ</button>
-    <a id="cart-chat" href="https://m.me/sippavit.gomarn" target="_blank" rel="noopener noreferrer">เปิด Messenger ↗</a>
+    <button type="button" id="cart-copy"><span aria-hidden="true">1.</span> <span id="cart-copy-label">คัดลอกข้อความขอจอง</span></button>
+    <a id="cart-chat" href="https://m.me/sippavit.gomarn" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">2.</span> <span>เปิด Messenger ↗</span></a>
    </div>
+   <p id="cart-send-help">คัดลอกข้อความ แล้วเปิด Messenger เพื่อวางข้อความและกดส่งให้ร้านครับ</p>
+   <p id="cart-copy-feedback" role="status"></p>
+   <label for="cart-message">ข้อความขอจอง</label>
+   <textarea id="cart-message" rows="5" readonly></textarea>
    <a class="clicko-cart-fallback" href="https://www.facebook.com/sippavit.gomarn/" target="_blank" rel="noopener noreferrer">เปิด Facebook ร้าน</a>
   </div>
  </div>
@@ -2337,7 +2339,7 @@ clickoLoadAdminRows();
   button.onclick=async()=>{const msg='สวัสดีครับ สนใจสินค้า '+p.name+' (SKU: '+p.id+') หากมีของเข้ารบกวนแจ้งด้วยครับ';try{await navigator.clipboard.writeText(msg);alert('คัดลอกข้อความสอบถามแล้ว กรุณาวางข้อความในแชท Facebook เพื่อให้ร้านทราบ')}catch(e){window.prompt('คัดลอกข้อความส่งให้ร้าน',msg)}window.open('https://www.facebook.com/sippavit.gomarn/','_blank','noopener,noreferrer')};
   container.append(button);
  };
- document.addEventListener('click',e=>{const b=e.target.closest('.clicko-order-btn');if(b&&b.dataset.orderSku)track(b.dataset.orderSku,'contact')},true);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-order-sku].clicko-order-btn, [data-chat-sku]');if(b)track(b.dataset.orderSku||b.dataset.chatSku,'contact')},true);
  renderArrivals();
 })();
 </script><script id="clicko-shop-upgrades">
