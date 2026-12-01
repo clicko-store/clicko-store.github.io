@@ -1745,12 +1745,11 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
   </div>
  </article>
  </div></div>
-<div class="home-slide" role="group" aria-roledescription="สไลด์" aria-label="รีวิวร้าน" hidden><div class="trust-actions"><article class="credit-promo" id="reviews">
-  <div class="credit-top"><span class="credit-icon" aria-hidden="true">✓</span><span class="credit-label">CLICKO COMMUNITY</span></div>
-  <h2>เครดิตการขาย<br><span>&amp; รีวิวร้าน</span></h2>
-  <p>ตรวจสอบข้อมูลร้านและโพสต์การซื้อขายผ่าน Facebook ก่อนตัดสินใจ</p>
-  <a class="credit-link" href="https://www.facebook.com/share/p/1Py6autXgD/" target="_blank" rel="noopener noreferrer">ดูรีวิวร้านบน Facebook <span aria-hidden="true">→</span></a>
-  <small>ตรวจสอบเครดิตซื้อขายและรีวิวจากลูกค้าจริงผ่านโพสต์ Facebook</small>
+<div class="home-slide" role="group" aria-roledescription="สไลด์" aria-label="รีวิวร้าน" hidden><div class="trust-actions"><article class="credit-promo" id="reviews" aria-labelledby="reviews-heading">
+  <h2 id="reviews-heading">เครดิตการขาย &amp; รีวิวร้าน</h2>
+  <a class="review-banner-link" href="https://www.facebook.com/share/p/1Py6autXgD/" target="_blank" rel="noopener noreferrer" aria-label="ดูรีวิวร้าน CLICKO บน Facebook">
+   <img src="./assets/clicko-reviews.webp" alt="เครดิตการขายและรีวิวร้าน CLICKO" width="1672" height="941" loading="lazy" decoding="async">
+  </a>
  </article>
 </div></div></div>
 <div class="home-carousel-controls" aria-label="เลือกสไลด์">
@@ -3003,4 +3002,12 @@ header .top .navbar-toggle{display:none;font-size:23px;border:1px solid #dce4ee;
 #buyback .promo-actions a:focus-visible,#buyback .buyback-pickup a:focus-visible{outline:2px solid #1866d4;outline-offset:2px}
 @media(max-width:700px){#buyback .buyback-options{grid-template-columns:minmax(0,1fr)}#buyback .buyback-checklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){#buyback .promo-primary{width:100%}}
+</style>
+<style id="clicko-review-banner">
+#reviews.credit-promo{height:auto!important;min-height:0!important;padding:0!important}
+#reviews.credit-promo::after{content:none}
+#reviews-heading{position:absolute;width:1px;height:1px;max-width:1px!important;margin:0!important;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#reviews .review-banner-link{position:relative;display:block;width:100%}
+#reviews .review-banner-link:focus-visible{outline:3px solid #1677ff!important;outline-offset:-4px}
+#reviews .review-banner-link img{display:block;width:100%;height:auto}
 </style></body></html>
