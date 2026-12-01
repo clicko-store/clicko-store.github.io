@@ -90,11 +90,29 @@ const dataEnd=storefront.indexOf(';const categories=',dataStart);
 ok(dataStart>=0&&dataEnd>dataStart,'Product catalog fixture available');
 const catalogSource=storefront.slice(dataStart,dataEnd);
 const fixture=vm.runInNewContext(catalogSource+';products');
+const audioStart=storefront.indexOf('const clickoAudioLabels=');
+const audioEnd=storefront.indexOf('function clickoUpdateBrands()',audioStart);
+ok(audioStart>=0&&audioEnd>audioStart,'Audio type logic exists');
 const filterStart=storefront.indexOf('function clickoFilterCatalogItems(');
 const filterEnd=storefront.indexOf('\nfunction draw()',filterStart);
 ok(filterStart>=0&&filterEnd>filterStart,'Unified catalog filter function exists');
-const catalogFilter=vm.runInNewContext(catalogSource+';'+stockCode+storefront.slice(filterStart,filterEnd)+';clickoFilterCatalogItems');
+const catalogFilter=vm.runInNewContext(catalogSource+';'+stockCode+storefront.slice(audioStart,audioEnd)+storefront.slice(filterStart,filterEnd)+';clickoFilterCatalogItems');
 const baseFilter={category:'ทั้งหมด',condition:'',availability:'all',sort:'default'};
+const audioFixture=[
+ {id:'headset',name:'SteelSeries Arctis GameBuds',category:'AUDIO',sub:'หูฟังไร้สาย',condition:'มือ1'},
+ {id:'mic',name:'FIFINE BM88',category:'AUDIO',sub:'Boom ARM Stand',condition:'มือ2'},
+ {id:'dac',name:'FiiO WARMER R2R',category:'AUDIO',sub:'SOUNDCARD',condition:'มือ1'},
+ {id:'speaker',name:'GravaStar Mars Pro',category:'AUDIO',sub:'ลำโพง',stock_status:'sold'},
+ {id:'unknown',name:'Audio accessory',category:'AUDIO'}
+];
+const audioFilters={...baseFilter,category:'AUDIO'};
+ok(catalogFilter(audioFixture,audioFilters).length===5,'All audio includes unclassified products');
+for(const [audioType,id] of [['headphones','headset'],['microphone','mic'],['soundcard','dac'],['speaker','speaker']]){
+ const filtered=catalogFilter(audioFixture,{...audioFilters,audioType});
+ ok(filtered.length===1&&filtered[0].id===id,'Audio filter matches '+audioType);
+}
+ok(catalogFilter(audioFixture,{...audioFilters,audioType:'headphones',query:'GameBuds',condition:'มือ1'}).length===1,'Audio type combines with search and condition');
+ok(catalogFilter(audioFixture,{...audioFilters,audioType:'speaker',availability:'available'}).length===0,'Audio type respects stock status');
 const gpro=catalogFilter(fixture,{...baseFilter,query:'G PRO'});
 ok(gpro.length>0&&gpro.every(p=>p.name.toLowerCase().includes('g pro')),'G PRO search finds matching products');
 ok(catalogFilter(fixture,{...baseFilter,query:'G   PRO'}).length===gpro.length,'Extra search whitespace gives same results');
@@ -132,7 +150,7 @@ for(const id of ['q','brand','condition','availability','sort','chips','count','
 const fakeDocument={getElementById:id=>nodes[id]||null};
 const window={matchMedia:()=>({matches:true,addEventListener(){}})};
 let rendered=0;
-const state={document:fakeDocument,window,category:'GAMING MOUSE',categories:['ทั้งหมด','GAMING MOUSE'],draw:()=>{rendered++}};
+const state={document:fakeDocument,window,category:'GAMING MOUSE',audioType:'',categories:['ทั้งหมด','GAMING MOUSE','AUDIO'],draw:()=>{rendered++}};
 vm.runInNewContext(controller,state);
 ok(rendered===1,'Filter controller renders initial state');
 nodes.q.value='G PRO';
@@ -144,6 +162,14 @@ eventFns['sort:change']();
 ok(rendered===5,'All three dropdowns redraw products on selection');
 eventFns['chips:click']({target:{closest:()=>({dataset:{cat:'GAMING MOUSE'}})}});
 ok(rendered===6&&state.category==='GAMING MOUSE','Clicking category chip updates category and renders');
+eventFns['chips:click']({target:{closest:()=>({dataset:{cat:'AUDIO'}})}});
+ok(rendered===7&&state.category==='AUDIO'&&state.audioType==='','Opening audio defaults to all audio products');
+eventFns['chips:click']({target:{closest:()=>({dataset:{audioType:'headphones'}})}});
+ok(rendered===8&&state.audioType==='headphones','Clicking audio type renders that type');
+eventFns['q:input']();
+ok(rendered===9&&state.category==='AUDIO'&&state.audioType==='headphones','Audio type stays active while searching');
+eventFns['chips:click']({target:{closest:()=>({dataset:{cat:'GAMING MOUSE'}})}});
+ok(rendered===10&&state.audioType==='','Changing main category clears audio type');
 ok(storefront.includes('id="count" role="status"'),'Catalog result count is announced to screen readers');
 
 console.log('Clicko QA passed: '+assertions+' checks across '+pages.join(', '));
