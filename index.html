@@ -1738,6 +1738,7 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
 <button type="button" data-home-slide="2" aria-pressed="false">รับซื้อ / เทิร์น</button>
 <button type="button" data-home-slide="3" aria-pressed="false">รีวิวร้าน</button>
 <button type="button" data-home-step="1" aria-label="สไลด์ถัดไป">›</button>
+<button type="button" data-home-rotation>หยุดสไลด์อัตโนมัติ</button>
 </div>
 </section><section class="spotlight" aria-label="สินค้าเข้าใหม่จากรายการพร้อมขาย"><div class="shop-head"><div><span class="shop-overline">NEW ARRIVALS</span><h2>สินค้าเข้าใหม่<span>.</span></h2><p>เรียงตามวันที่เพิ่มสินค้าในระบบล่าสุด · เฉพาะสินค้าพร้อมขาย</p></div><a href="#catalog">ดูทั้งหมด ↗</a></div><div class="spotlight-grid" id="spotlight-products"></div></section><section class="catalog-area" id="catalog"><div class="catalog-heading"><div><span class="catalog-kicker">FIND YOUR GEAR</span><h2>เลือกซื้อสินค้า<span>.</span></h2></div><div class="catalog-stats"><div><strong id="stat-total">154</strong><small>สินค้าทั้งหมด</small></div><div><strong id="stat-available">—</strong><small>พร้อมขาย</small></div></div></div><div class="catalog-layout">
 <aside class="catalog-sidebar" aria-label="ค้นหา กรอง และเลือกหมวดสินค้า">
@@ -2889,7 +2890,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .home-carousel-controls button[aria-pressed="true"]{background:#e7f1ff;border-color:#92bbff;color:#064baf}
 .home-carousel-controls button[data-home-step]{min-width:40px;font-size:20px;line-height:1}
 .home-carousel-controls button:focus-visible{outline:2px solid #1769e9;outline-offset:2px}
-@media(max-width:500px){.home-carousel-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.home-carousel-controls button{padding:5px 3px}}
+@media(max-width:500px){.home-carousel-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.home-carousel-controls button{padding:5px 3px}.home-carousel-controls [data-home-rotation]{grid-column:1/-1;justify-self:center;padding-inline:12px}}
 </style>
 <script id="clicko-home-carousel-controls">
 (function(){
@@ -2897,7 +2898,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const slides=[...carousel.querySelectorAll('.home-slide')];
  const buttons=[...carousel.querySelectorAll('[data-home-slide]')];
  const anchors={'#buyback':2,'#reviews':3};
+ const rotationButton=carousel.querySelector('[data-home-rotation]');
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let rotating=!reducedMotion.matches;
+ let timer;
  let current=0;
+ function schedule(){
+  clearTimeout(timer);
+  if(!rotating||document.hidden||carousel.matches(':hover')||carousel.querySelector('.home-slide :focus'))return;
+  timer=setTimeout(()=>{show(current+1);schedule();},6000);
+ }
+ function setRotation(enabled){
+  rotating=enabled;
+  rotationButton.textContent=enabled?'หยุดสไลด์อัตโนมัติ':'เล่นสไลด์อัตโนมัติ';
+  schedule();
+ }
  function show(index){
   current=(index+slides.length)%slides.length;
   slides.forEach((slide,i)=>{slide.hidden=i!==current;});
@@ -2907,17 +2922,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const button=event.target.closest('button');
   if(button?.hasAttribute('data-home-slide'))show(Number(button.dataset.homeSlide));
   if(button?.hasAttribute('data-home-step'))show(current+Number(button.dataset.homeStep));
+  if(button===rotationButton)setRotation(!rotating);
+  else schedule();
  });
  document.addEventListener('click',event=>{
   const hash=event.target.closest('a')?.getAttribute('href');
-  if(Object.hasOwn(anchors,hash))show(anchors[hash]);
+  if(Object.hasOwn(anchors,hash)){show(anchors[hash]);setRotation(false);}
  });
  function revealHash(){
   if(!Object.hasOwn(anchors,location.hash))return;
   show(anchors[location.hash]);
+  setRotation(false);
   document.getElementById(location.hash.slice(1)).scrollIntoView();
  }
+ carousel.addEventListener('mouseenter',schedule);
+ carousel.addEventListener('mouseleave',schedule);
+ carousel.addEventListener('focusin',schedule);
+ carousel.addEventListener('focusout',()=>queueMicrotask(schedule));
+ document.addEventListener('visibilitychange',schedule);
+ reducedMotion.addEventListener('change',event=>setRotation(!event.matches));
  window.addEventListener('hashchange',revealHash);
+ setRotation(rotating);
  revealHash();
 })();
 </script><style id="clicko-responsive-navbar">
