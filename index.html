@@ -1732,13 +1732,13 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
   </a>
  </article></div></div>
 <div class="home-carousel-controls" aria-label="เลือกสไลด์">
-<button type="button" data-home-step="-1" aria-label="สไลด์ก่อนหน้า">‹</button>
-<button type="button" data-home-slide="0" aria-pressed="true">หน้าร้าน</button>
-<button type="button" data-home-slide="1" aria-pressed="false">จุดเด่นร้าน</button>
-<button type="button" data-home-slide="2" aria-pressed="false">รับซื้อ / เทิร์น</button>
-<button type="button" data-home-slide="3" aria-pressed="false">รีวิวร้าน</button>
-<button type="button" data-home-step="1" aria-label="สไลด์ถัดไป">›</button>
-<button type="button" data-home-rotation>หยุดสไลด์อัตโนมัติ</button>
+<button class="ghost" type="button" data-home-step="-1" aria-label="สไลด์ก่อนหน้า">‹</button>
+<button class="ghost" type="button" data-home-slide="0" aria-pressed="true">หน้าร้าน</button>
+<button class="ghost" type="button" data-home-slide="1" aria-pressed="false">จุดเด่น</button>
+<button class="ghost" type="button" data-home-slide="2" aria-pressed="false">รับซื้อ / เทิร์น</button>
+<button class="ghost" type="button" data-home-slide="3" aria-pressed="false">รีวิว</button>
+<button class="ghost" type="button" data-home-step="1" aria-label="สไลด์ถัดไป">›</button>
+<button class="ghost" type="button" data-home-rotation aria-label="หยุดสไลด์อัตโนมัติ">พัก</button>
 </div>
 </section><section class="spotlight" aria-label="สินค้าเข้าใหม่จากรายการพร้อมขาย"><div class="shop-head"><div><span class="shop-overline">NEW ARRIVALS</span><h2>สินค้าเข้าใหม่<span>.</span></h2><p>เรียงตามวันที่เพิ่มสินค้าในระบบล่าสุด · เฉพาะสินค้าพร้อมขาย</p></div><a href="#catalog">ดูทั้งหมด ↗</a></div><div class="spotlight-grid" id="spotlight-products"></div></section><section class="catalog-area" id="catalog"><div class="catalog-heading"><div><span class="catalog-kicker">FIND YOUR GEAR</span><h2>เลือกซื้อสินค้า<span>.</span></h2></div><div class="catalog-stats"><div><strong id="stat-total">154</strong><small>สินค้าทั้งหมด</small></div><div><strong id="stat-available">—</strong><small>พร้อมขาย</small></div></div></div><div class="catalog-layout">
 <aside class="catalog-sidebar" aria-label="ค้นหา กรอง และเลือกหมวดสินค้า">
@@ -2885,12 +2885,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .storefront-buyback .buyback-banner-pickup{left:3%;right:52%}
 .storefront-buyback .buyback-banner-message{left:50.8%;right:26.1%}
 .storefront-buyback .buyback-banner-call{left:75.1%;right:1.8%}
-.home-carousel-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
-.home-carousel-controls button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #dce4ef;background:#fff;color:#24334a;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.home-carousel-controls button[aria-pressed="true"]{background:#e7f1ff;border-color:#92bbff;color:#064baf}
-.home-carousel-controls button[data-home-step]{min-width:40px;font-size:20px;line-height:1}
+.home-carousel-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;box-sizing:border-box;margin:12px auto 0;padding:4px;border:1px solid #e1e6ec;border-radius:14px;background:#fff}
+.home-carousel-controls button{min-height:40px;padding:6px 12px;border:0;border-radius:10px;background:transparent;color:#475569;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.home-carousel-controls button:hover{background:#f1f5f9;color:#182335}
+.home-carousel-controls button[aria-pressed="true"]{background:#eaf2ff;color:#1556ac;font-weight:700}
+.home-carousel-controls button[data-home-step]{min-width:40px;padding-inline:8px;font-size:20px;line-height:1}
+.home-carousel-controls button[data-home-rotation]{min-width:44px}
 .home-carousel-controls button:focus-visible{outline:2px solid #1769e9;outline-offset:2px}
-@media(max-width:500px){.home-carousel-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.home-carousel-controls button{padding:5px 3px}.home-carousel-controls [data-home-rotation]{grid-column:1/-1;justify-self:center;padding-inline:12px}}
+@media(max-width:500px){.home-carousel-controls{gap:2px}.home-carousel-controls button{padding-inline:6px}.home-carousel-controls button[data-home-step]{min-width:36px;padding-inline:5px}}
 </style>
 <script id="clicko-home-carousel-controls">
 (function(){
@@ -2910,7 +2912,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  function setRotation(enabled){
   rotating=enabled;
-  rotationButton.textContent=enabled?'หยุดสไลด์อัตโนมัติ':'เล่นสไลด์อัตโนมัติ';
+  rotationButton.textContent=enabled?'พัก':'เล่น';
+  rotationButton.setAttribute('aria-label',enabled?'หยุดสไลด์อัตโนมัติ':'เล่นสไลด์อัตโนมัติ');
   schedule();
  }
  function show(index){
