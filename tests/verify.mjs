@@ -55,6 +55,19 @@ ok(html['orders.html'].includes("p.stock_status==='available'&&!p.is_hidden"),'O
 ok(html['backup.html'].includes("'stock_status','is_hidden'"),'Backup recovery must preserve archived status');
 
 const orders=html['orders.html'];
+const skuParser=orders.match(/function messengerSkus\(text\)\{[^}]+\}/)?.[0];
+ok(Boolean(skuParser),'Messenger order SKU parser exists');
+const parseMessengerSkus=vm.runInNewContext(skuParser+';messengerSkus');
+assert.deepEqual(
+  Array.from(parseMessengerSkus('• เมาส์ (CLK-001) — ฿250.50\n• อุปกรณ์ (clk-002) — ฿120\nรหัส: CLK-001')),
+  ['CLK-001','CLK-002']
+);
+assertions++;
+ok(parseMessengerSkus('รวมค่าสินค้า ฿370.50').length===0,'Prices alone do not become SKUs');
+const orderCounting=orders.match(/const orderKey=[^;]+;\s*const orderCount=[^;]+;/)?.[0];
+ok(Boolean(orderCounting),'Order counts group Messenger lines under one reference');
+const countOrders=vm.runInNewContext(orderCounting+';orderCount');
+ok(countOrders([{id:'a',batch_id:'batch'},{id:'b',batch_id:'batch'},{id:'legacy'}])===2,'Grouped and older single-item orders count correctly');
 const transitions=orders.match(/const statusTransitions=(\{[^;]+\});/)?.[1];
 ok(Boolean(transitions),'Find order transitions');
 const rules=vm.runInNewContext('('+transitions+')');
