@@ -3566,4 +3566,19 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
  });
 })();
 </script>
+<style id="clicko-product-card-hover">
+@media (hover:hover) and (pointer:fine){
+ :is(#catalog .grid .card, #spotlight-products .spotlight-card, #shop-chat-log .chat-product, .spotlight-grid .spotlight-card):hover{
+  outline:1px solid #80b9ff;outline-offset:-1px;
+  border-color:#80b9ff!important;box-shadow:0 7px 18px rgb(32 95 166 / 14%)!important;
+ }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(#catalog .grid .card, #spotlight-products .spotlight-card, #shop-chat-log .chat-product, .spotlight-grid .spotlight-card){transition:transform .18s ease-out,box-shadow .18s ease-out,border-color .18s ease-out!important}
+ :is(#catalog .grid .card, #spotlight-products .spotlight-card, #shop-chat-log .chat-product, .spotlight-grid .spotlight-card):hover{transform:translateY(-3px)!important}
+}
+@media (prefers-reduced-motion:reduce){
+ :is(#catalog .grid .card, #spotlight-products .spotlight-card, #shop-chat-log .chat-product, .spotlight-grid .spotlight-card),:is(#catalog .grid .card, #spotlight-products .spotlight-card, #shop-chat-log .chat-product, .spotlight-grid .spotlight-card):hover{transition:none!important;transform:none!important}
+}
+</style>
 </body></html>
