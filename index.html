@@ -3328,6 +3328,9 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 #shop-chat button{background:#eff5ff;border:1px solid #cadbf6;color:#164b9b;border-radius:18px;font:inherit;padding:8px 12px;cursor:pointer;min-height:44px}
 #shop-chat a{display:block;text-align:center;margin-top:14px;text-decoration:none}
 #shop-chat [hidden]{display:none!important}
+#shop-chat-search{display:flex;gap:6px;margin:10px 0}
+#shop-chat-search input{flex:1;min-width:0;border:1px solid #cadbf6;border-radius:12px;padding:8px;font:inherit;font-size:16px}
+#shop-chat-log a{border-radius:12px;margin-top:6px}
 #shop-chat-log textarea{width:100%;min-height:8em;font:inherit}
 #shop-chat-log{overflow:auto;max-height:36dvh;margin:12px 0}
 #shop-chat-log p{width:fit-content;background:#f1f4f8;border-radius:14px;padding:9px 13px;margin:8px 0;white-space:pre-line}
@@ -3338,6 +3341,7 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 <dialog id="shop-chat" aria-labelledby="shop-chat-title">
 <header><strong id="shop-chat-title">ผู้ช่วย CLICKO</strong><button type="button" aria-label="ปิดแชท">×</button></header>
 <div id="shop-chat-log" role="log" aria-live="polite"></div>
+<form id="shop-chat-search" hidden><input type="search" aria-label="ชื่อรุ่นหรือรหัสสินค้า" placeholder="ชื่อรุ่นหรือรหัสสินค้า" required maxlength="120"><button type="submit">ค้นหา</button></form>
 <footer>
   <button type="button" data-topic="stock">เช็กสต็อกสินค้า</button>
   <button type="button" data-topic="delivery">นัดรับ / จัดส่ง</button>
@@ -3360,9 +3364,52 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
   log.append(bubble);
   log.scrollTop=log.scrollHeight;
  }
+ const form=document.getElementById('shop-chat-search');
+ const input=form.querySelector('input');
+ const pageLink=chat.querySelector('a[href*="facebook.com"]');
+ const pageLabel=pageLink.textContent;
+ function compact(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[\s_-]+/g,'')}
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const query=input.value.trim();
+  if(!query)return;
+  log.replaceChildren();
+  say(query,true);
+  pageLink.textContent=pageLabel;
+  if(!window.clickoInventoryVerified){
+   say('ยังยืนยันสต็อกไม่ได้ครับ ลองค้นหาอีกครั้ง หรือทักเพจให้ร้านช่วยตรวจสอบได้เลย');
+   return;
+  }
+  const words=query.split(/\s+/).map(compact).filter(Boolean);
+  const matches=words.length?products.filter(p=>{
+   const name=compact(p.name),id=compact(p.id);
+   return clickoCanOrder(p)&&words.every(word=>name.includes(word)||id.includes(word));
+  }):[];
+  if(!matches.length){
+   say('ไม่พบสินค้าพร้อมขายที่ตรงกับคำค้นนี้ครับ ลองค้นหาด้วยชื่อรุ่นสั้นลง หรือทักเพจถามของเข้าได้เลย');
+   pageLink.textContent='ทักเพจถามของเข้า';
+   return;
+  }
+  say('พบสินค้าพร้อมขาย '+matches.length+' ชิ้น'+(matches.length>3?' · แสดง 3 ชิ้นแรก':''));
+  for(const item of matches.slice(0,3)){
+   const card=document.createElement('p');
+   const price=Number.isFinite(item.price)?item.price.toLocaleString('th-TH')+' บาท':'สอบถามราคา';
+   card.textContent=[item.name,item.id,item.condition,price,clickoWarrantyLabel(item)].filter(Boolean).join(' · ');
+   const detail=document.createElement('a');
+   detail.href='?product='+encodeURIComponent(item.id);
+   detail.textContent='ดูสินค้าชิ้นนี้';
+   detail.setAttribute('aria-label','ดูสินค้าชิ้นนี้ '+item.id);
+   card.append(detail);
+   log.append(card);
+  }
+  log.scrollTop=0;
+ });
  function product(){return typeof products==='undefined'?null:products.find(p=>String(p.id)===sku)}
  function openChat(id){
   sku=id;
+  form.hidden=true;
+  form.reset();
+  pageLink.textContent=pageLabel;
   log.replaceChildren();
   for(const control of chat.querySelectorAll('[data-topic="warranty"],[data-topic="copy"]'))control.hidden=!id;
   const item=product();
@@ -3382,6 +3429,8 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
   }
   const topic=event.target.closest('[data-topic]');
   if(!topic)return;
+  form.hidden=true;
+  pageLink.textContent=pageLabel;
   say(topic.textContent,true);
   if(topic.dataset.topic==='installment')say('ผ่อนกับร้านได้ครับ รับสินค้าเมื่อผ่อนครบ สนใจรุ่นไหน ทักเพจเพื่อสอบถามยอดและงวดผ่อนได้เลยครับ');
   if(topic.dataset.topic==='delivery')say('นัดรับที่รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว กรุณาทักนัดเวลาก่อนครับ\nส่งด่วนในกรุงเทพฯ ผ่าน Grab หรือ Lalamove และส่งพัสดุทั่วไทยครับ');
@@ -3415,6 +3464,12 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
    return;
   }
   if(topic.dataset.topic==='stock'){
+   if(!sku){
+    form.hidden=false;
+    say('พิมพ์ชื่อรุ่นหรือรหัสสินค้าได้เลยครับ');
+    input.focus();
+    return;
+   }
    const p=product();
    if(!p){say(sku?'กรุณาทักแอดมินเพื่อยืนยันสถานะสินค้านี้ครับ':'เปิดรายละเอียดสินค้าที่สนใจ แล้วแตะ “ถามร้าน” เพื่อเช็กสถานะของรุ่นนั้นครับ');return}
    const labels={available:'พร้อมขาย',reserved:'จองแล้ว',sold:'ขายแล้ว',in_transit:'อยู่ระหว่างขนส่ง',incoming:'อยู่ระหว่างขนส่ง'};
