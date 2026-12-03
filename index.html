@@ -1867,7 +1867,12 @@ function clickoFilterCatalogItems(items,{category='ทั้งหมด',catalo
   if(availability!=='all'&&clickoStockStatus(p)!==availability)return false;
   const haystack=[p.name,p.category,p.sub,p.specs,p.note,p.id].map(v=>String(v??'')).join(' ').normalize('NFKC').toLocaleLowerCase();
   const words=haystack.split(/[^a-z0-9\u0e00-\u0e7f]+/).filter(Boolean);
-  return tokens.every(token=>token.length<=2?words.includes(token):haystack.includes(token));
+  const compactModel=[p.name,p.id].map(v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[\s_-]+/g,''));
+  return tokens.every(token=>{
+   const compact=token.replace(/[\s_-]+/g,'');
+   if(compact.length>2&&compactModel.some(value=>value.includes(compact)))return true;
+   return token.length<=2?words.includes(token):haystack.includes(token);
+  });
  });
  if(sort==='default')result.sort((a,b)=>{
   const at=Date.parse(a.created_at||'')||0,bt=Date.parse(b.created_at||'')||0;
@@ -3331,6 +3336,12 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 #shop-chat-search{display:flex;gap:6px;margin:10px 0}
 #shop-chat-search input{flex:1;min-width:0;border:1px solid #cadbf6;border-radius:12px;padding:8px;font:inherit;font-size:16px}
 #shop-chat-log a{border-radius:12px;margin-top:6px}
+#shop-chat-log .chat-product{display:grid;gap:4px;background:#f5f8fc;border-radius:12px;padding:10px 12px;margin:6px 0}
+#shop-chat-log .chat-product a{color:#134ea5;background:transparent;text-align:start;padding:0;margin:0;overflow-wrap:anywhere}
+#shop-chat-log .chat-product small{color:#475569}
+.chat-categories{display:flex;flex-wrap:wrap;gap:4px}
+#shop-chat .chat-categories button[aria-pressed="true"]{background:#174d9d;color:white}
+#shop-chat .chat-view-all{width:100%}
 #shop-chat-log textarea{width:100%;min-height:8em;font:inherit}
 #shop-chat-log{overflow:auto;max-height:36dvh;margin:12px 0}
 #shop-chat-log p{width:fit-content;background:#f1f4f8;border-radius:14px;padding:9px 13px;margin:8px 0;white-space:pre-line}
@@ -3368,11 +3379,12 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
  const input=form.querySelector('input');
  const pageLink=chat.querySelector('a[href*="facebook.com"]');
  const pageLabel=pageLink.textContent;
- function compact(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[\s_-]+/g,'')}
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const query=input.value.trim();
-  if(!query)return;
+  if(query)showResults(query);
+ });
+ function showResults(query,group='ทั้งหมด',type=''){
   log.replaceChildren();
   say(query,true);
   pageLink.textContent=pageLabel;
@@ -3380,30 +3392,72 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
    say('ยังยืนยันสต็อกไม่ได้ครับ ลองค้นหาอีกครั้ง หรือทักเพจให้ร้านช่วยตรวจสอบได้เลย');
    return;
   }
-  const words=query.split(/\s+/).map(compact).filter(Boolean);
-  const matches=words.length?products.filter(p=>{
-   const name=compact(p.name),id=compact(p.id);
-   return clickoCanOrder(p)&&words.every(word=>name.includes(word)||id.includes(word));
-  }):[];
+  const matches=clickoFilterCatalogItems(products.filter(clickoCanOrder),{query});
   if(!matches.length){
    say('ไม่พบสินค้าพร้อมขายที่ตรงกับคำค้นนี้ครับ ลองค้นหาด้วยชื่อรุ่นสั้นลง หรือทักเพจถามของเข้าได้เลย');
    pageLink.textContent='ทักเพจถามของเข้า';
    return;
   }
-  say('พบสินค้าพร้อมขาย '+matches.length+' ชิ้น'+(matches.length>3?' · แสดง 3 ชิ้นแรก':''));
-  for(const item of matches.slice(0,3)){
-   const card=document.createElement('p');
-   const price=Number.isFinite(item.price)?item.price.toLocaleString('th-TH')+' บาท':'สอบถามราคา';
-   card.textContent=[item.name,item.id,item.condition,price,clickoWarrantyLabel(item)].filter(Boolean).join(' · ');
-   const detail=document.createElement('a');
-   detail.href='?product='+encodeURIComponent(item.id);
-   detail.textContent='ดูสินค้าชิ้นนี้';
-   detail.setAttribute('aria-label','ดูสินค้าชิ้นนี้ '+item.id);
-   card.append(detail);
+  const groups=new Map();
+  const splitAudio=matches.every(p=>clickoCatalogCategory(p)!=='AUDIO'||clickoAudioType(p));
+  for(const item of matches){
+   const parent=clickoParentCategory(clickoCatalogCategory(item));
+   const subtype=parent==='AUDIO'&&splitAudio?clickoAudioType(item):'';
+   groups.set(JSON.stringify([parent,subtype]),[parent,subtype]);
+  }
+  if(!groups.has(JSON.stringify([group,type]))){group='ทั้งหมด';type=''}
+  if(groups.size>1){
+   const filters=document.createElement('div');
+   filters.className='chat-categories';
+   filters.setAttribute('role','group');
+   filters.setAttribute('aria-label','กรองผลตามหมวด');
+   for(const [parent,subtype] of [['ทั้งหมด',''],...groups.values()]){
+    const chip=document.createElement('button');
+    chip.type='button';
+    chip.textContent=parent==='ทั้งหมด'?'ทั้งหมด':clickoCatalogLabel(parent,subtype);
+    chip.setAttribute('aria-pressed',String(parent===group&&subtype===type));
+    chip.onclick=()=>{showResults(query,parent,subtype);log.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})};
+    filters.append(chip);
+   }
+   log.append(filters);
+  }
+  const visible=matches.filter(p=>clickoMatchesCategory(p,group,type));
+  say('พบสินค้าพร้อมขาย '+visible.length+' ชิ้น'+(visible.length>3?' · แสดง 3 ชิ้นแรก':''));
+  for(const item of visible.slice(0,3)){
+   const card=document.createElement('article');
+   card.className='chat-product';
+   const title=document.createElement('a');
+   title.href='?product='+encodeURIComponent(item.id);
+   title.textContent=item.name+' ›';
+   title.setAttribute('aria-label','ดูรายละเอียด '+item.name+' '+item.id);
+   const price=document.createElement('strong');
+   price.textContent=Number.isFinite(item.price)?item.price.toLocaleString('th-TH')+' บาท':'สอบถามราคา';
+   const meta=document.createElement('small');
+   meta.textContent=[item.condition,clickoWarrantyLabel(item),item.id].filter(Boolean).join(' · ');
+   card.append(title,price,meta);
    log.append(card);
   }
+  if(visible.length>3){
+   const all=document.createElement('button');
+   all.type='button';
+   all.className='chat-view-all';
+   all.textContent='ดูทั้งหมด '+visible.length+' ชิ้น';
+   all.onclick=()=>{
+    chat.close();
+    category=group;
+    catalogType=type;
+    for(const [id,value] of Object.entries({q:query,'navbar-query':query,brand:'',condition:'',availability:'available',sort:'default'})){
+     document.getElementById(id).value=value;
+    }
+    draw();
+    const heading=document.getElementById('catalog-results-title');
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'center'});
+   };
+   log.append(all);
+  }
   log.scrollTop=0;
- });
+ }
  function product(){return typeof products==='undefined'?null:products.find(p=>String(p.id)===sku)}
  function openChat(id){
   sku=id;
