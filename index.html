@@ -3428,6 +3428,13 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
    card.className='chat-product';
    const title=document.createElement('a');
    title.href='?product='+encodeURIComponent(item.id);
+   title.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    history.replaceState({...history.state,clickoChatReturn:{
+     query,group,type,draft:input.value,scroll:log.scrollTop,productId:String(item.id)
+    }},'');
+   });
+   title.dataset.resultSku=String(item.id);
    title.textContent=item.name+' ›';
    title.setAttribute('aria-label','ดูรายละเอียด '+item.name+' '+item.id);
    const price=document.createElement('strong');
@@ -3470,6 +3477,31 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
   say(item?'สอบถามเกี่ยวกับ '+item.name:'สวัสดีครับ สนใจสอบถามเรื่องไหนครับ');
   chat.showModal();
  }
+ window.addEventListener('pageshow',()=>{
+  const saved=history.state?.clickoChatReturn;
+  if(!saved)return;
+  const state={...history.state};
+  delete state.clickoChatReturn;
+  history.replaceState(state,'');
+  function restore(){
+   if(!window.clickoInventoryVerified&&document.getElementById('clicko-inventory-notice')?.dataset.state!=='error')return false;
+   if(!chat.open)openChat('');
+   form.hidden=false;
+   input.value=saved.draft;
+   showResults(saved.query,saved.group,saved.type);
+   const previous=Array.from(log.querySelectorAll('[data-result-sku]')).find(link=>link.dataset.resultSku===saved.productId);
+   (previous||input).focus({preventScroll:true});
+   log.scrollTop=saved.scroll;
+   return true;
+  }
+  if(restore())return;
+  const notice=document.getElementById('clicko-inventory-notice');
+  if(notice){
+   const observer=new MutationObserver(()=>{if(restore())observer.disconnect()});
+   observer.observe(notice,{attributes:true,attributeFilter:['data-state']});
+   window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+  }
+ });
  document.getElementById('shop-chat-launch').onclick=()=>openChat('');
  document.addEventListener('click',event=>{
   const button=event.target.closest('[data-shop-chat-sku]');
