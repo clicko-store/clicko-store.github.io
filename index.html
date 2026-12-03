@@ -1951,7 +1951,7 @@ function openProductDetail(id){
  '<div class="clicko-detail-price-label">ราคาสินค้า</div>'+
  '<div class="detail-price">'+(sold?'ขายแล้ว':price)+'</div>'+
  '<div class="clicko-detail-purchase">'+clickoCartButton(p)+
- '<a class="clicko-detail-chat" data-chat-sku="'+esc(p.id)+'" href="https://m.me/sippavit.gomarn" target="_blank" rel="noopener noreferrer">แชตถามร้าน <span aria-hidden="true">↗</span></a></div>'+
+ '<button type="button" class="clicko-detail-chat" data-shop-chat-sku="'+esc(p.id)+'" aria-haspopup="dialog">ถามร้าน</button></div>'+
  '<div class="clicko-detail-heading">ข้อมูลสินค้า</div>'+
  '<dl class="clicko-detail-fields">'+detailField('หมวดหมู่',p.category)+detailField('ประเภท',p.sub&&p.sub!==p.category?p.sub:'ไม่ระบุ')+detailField('สภาพ',p.condition)+detailField('ประกัน',clickoWarrantyLabel(p))+'</dl>'+
  '<div class="clicko-detail-heading">สเปกและรายละเอียด</div>'+
@@ -3316,4 +3316,71 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
  @keyframes clicko-category-sheet-enter{from{transform:translateY(100%)}to{transform:translateY(0)}}
 }
 </style>
+<style>
+#shop-chat-launch,#shop-chat a{background:#155de8;color:white;border:0;border-radius:24px;padding:10px 18px;font-size:15px;line-height:1.5;font-family:inherit;font-weight:700;cursor:pointer}
+#shop-chat-launch{position:fixed;right:16px;bottom:22px;z-index:990;min-height:44px;box-shadow:0 4px 18px #17355530}
+#shop-chat{box-sizing:border-box;position:fixed;inset:auto 16px 16px auto;margin:0;width:min(390px,100%);max-width:100%;max-height:85dvh;border:0;border-radius:22px;padding:20px;color:#172438;background:white;box-shadow:0 12px 48px #10234430}
+#shop-chat::backdrop{background:#15253b66}
+#shop-chat header,#shop-chat footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:static;background:white;padding:0;color:inherit}
+#shop-chat header{justify-content:space-between}
+#shop-chat button{background:#eff5ff;border:1px solid #cadbf6;color:#164b9b;border-radius:18px;font:inherit;padding:8px 12px;cursor:pointer;min-height:44px}
+#shop-chat a{display:block;text-align:center;margin-top:14px;text-decoration:none}
+#shop-chat-log{overflow:auto;max-height:36dvh;margin:12px 0}
+#shop-chat-log p{width:fit-content;background:#f1f4f8;border-radius:14px;padding:9px 13px;margin:8px 0;white-space:pre-line}
+#shop-chat-log .question{margin-left:auto;background:#155de8;color:white}
+@media(max-width:900px){#shop-chat-launch{bottom:calc(82px + env(safe-area-inset-bottom))}#shop-chat{inset:auto 0 0;width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style>
+<button type="button" id="shop-chat-launch" aria-haspopup="dialog">ถามร้าน</button>
+<dialog id="shop-chat" aria-labelledby="shop-chat-title">
+<header><strong id="shop-chat-title">ผู้ช่วย CLICKO</strong><button type="button" aria-label="ปิดแชท">×</button></header>
+<div id="shop-chat-log" role="log" aria-live="polite"></div>
+<footer><button type="button" data-topic="stock">ของยังอยู่ไหม</button><button type="button" data-topic="delivery">นัดรับ / จัดส่ง</button><button type="button" data-topic="trade">รับซื้อ / เทิร์น</button></footer>
+<a href="https://m.me/sippavit.gomarn" target="_blank" rel="noopener noreferrer">คุยกับแอดมิน</a>
+</dialog>
+<script>
+(()=>{
+ const chat=document.getElementById('shop-chat');
+ const log=document.getElementById('shop-chat-log');
+ let sku='';
+ function say(message,question=false){
+  const bubble=document.createElement('p');
+  if(question) bubble.className='question';
+  bubble.textContent=message;
+  log.append(bubble);
+  log.scrollTop=log.scrollHeight;
+ }
+ function product(){return typeof products==='undefined'?null:products.find(p=>String(p.id)===sku)}
+ function openChat(id){
+  sku=id;
+  log.replaceChildren();
+  const item=product();
+  say(item?'สอบถามเกี่ยวกับ '+item.name:'สวัสดีครับ สนใจสอบถามเรื่องไหนครับ');
+  chat.showModal();
+ }
+ document.getElementById('shop-chat-launch').onclick=()=>openChat('');
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-shop-chat-sku]');
+  if(button) openChat(button.dataset.shopChatSku);
+ });
+ chat.querySelector('header button').onclick=()=>chat.close();
+ chat.addEventListener('click',event=>{
+  if(event.target===chat) {
+   const box=chat.getBoundingClientRect();
+   if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) chat.close();
+  }
+  const topic=event.target.closest('[data-topic]');
+  if(!topic)return;
+  say(topic.textContent,true);
+  if(topic.dataset.topic==='delivery')say('นัดรับที่รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว กรุณาทักนัดเวลาก่อนครับ\nส่งด่วนในกรุงเทพฯ ผ่าน Grab หรือ Lalamove และส่งพัสดุทั่วไทยครับ');
+  if(topic.dataset.topic==='trade')say('ส่งชื่อรุ่น รูปจริงพร้อมอุปกรณ์ สภาพหรือตำหนิ และประกันที่เหลือให้แอดมินทาง Messenger เพื่อประเมินราคาได้เลยครับ');
+  if(topic.dataset.topic==='stock'){
+   const p=product();
+   if(!p){say(sku?'กรุณาทักแอดมินเพื่อยืนยันสถานะสินค้านี้ครับ':'เปิดรายละเอียดสินค้าที่สนใจ แล้วแตะ “ถามร้าน” เพื่อเช็กสถานะของรุ่นนั้นครับ');return}
+   const labels={available:'พร้อมขาย',reserved:'จองแล้ว',sold:'ขายแล้ว',in_transit:'อยู่ระหว่างขนส่ง',incoming:'อยู่ระหว่างขนส่ง'};
+   const status=labels[p.stock_status||clickoStockStatus(p)]||'กรุณาสอบถามแอดมิน';
+   say(p.name+'\nสถานะบนเว็บ · '+status+(Number.isFinite(p.price)?'\nราคา '+p.price.toLocaleString('th-TH')+' บาท':''));
+  }
+ });
+})();
+</script>
 </body></html>
