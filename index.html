@@ -3337,7 +3337,7 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 <header><strong id="shop-chat-title">ผู้ช่วย CLICKO</strong><button type="button" aria-label="ปิดแชท">×</button></header>
 <div id="shop-chat-log" role="log" aria-live="polite"></div>
 <footer><button type="button" data-topic="stock">ของยังอยู่ไหม</button><button type="button" data-topic="warranty" hidden>ประกันเหลือเท่าไร</button><button type="button" data-topic="copy" hidden>คัดลอกข้อมูลไปถามแอดมิน</button><button type="button" data-topic="delivery">นัดรับ / จัดส่ง</button><button type="button" data-topic="trade">รับซื้อ / เทิร์น</button></footer>
-<a href="https://m.me/sippavit.gomarn" target="_blank" rel="noopener noreferrer">คุยกับแอดมิน</a>
+<a href="https://www.facebook.com/171345632723757/" target="_blank" rel="noopener noreferrer">คุยกับแอดมิน</a>
 </dialog>
 <script>
 (()=>{
@@ -3390,7 +3390,7 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
    const currentSku=sku;
    try{
     await navigator.clipboard.writeText(message);
-    if(chat.open&&sku===currentSku)say('คัดลอกแล้วครับ กด “คุยกับแอดมิน” แล้ววางข้อความใน Messenger ได้เลย');
+    if(chat.open&&sku===currentSku)say('คัดลอกแล้วครับ กด “คุยกับแอดมิน” เพื่อเปิดเพจ CLICKO แล้วแตะ “ส่งข้อความ” และวางข้อมูลสินค้าได้เลย');
    }catch{
     if(!chat.open||sku!==currentSku)return;
     say('เลือกข้อความด้านล่างแล้วกดคัดลอกได้เลยครับ');
