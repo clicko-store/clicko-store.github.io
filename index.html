@@ -3323,6 +3323,8 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 #shop-chat::backdrop{background:#15253b66}
 #shop-chat header,#shop-chat footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:static;background:white;padding:0;color:inherit}
 #shop-chat header{justify-content:space-between}
+#shop-chat footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#shop-chat footer button{min-width:0;overflow-wrap:anywhere}
 #shop-chat button{background:#eff5ff;border:1px solid #cadbf6;color:#164b9b;border-radius:18px;font:inherit;padding:8px 12px;cursor:pointer;min-height:44px}
 #shop-chat a{display:block;text-align:center;margin-top:14px;text-decoration:none}
 #shop-chat [hidden]{display:none!important}
@@ -3336,8 +3338,15 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 <dialog id="shop-chat" aria-labelledby="shop-chat-title">
 <header><strong id="shop-chat-title">ผู้ช่วย CLICKO</strong><button type="button" aria-label="ปิดแชท">×</button></header>
 <div id="shop-chat-log" role="log" aria-live="polite"></div>
-<footer><button type="button" data-topic="stock">ของยังอยู่ไหม</button><button type="button" data-topic="warranty" hidden>ประกันเหลือเท่าไร</button><button type="button" data-topic="copy" hidden>คัดลอกข้อมูลไปถามแอดมิน</button><button type="button" data-topic="delivery">นัดรับ / จัดส่ง</button><button type="button" data-topic="trade">รับซื้อ / เทิร์น</button></footer>
-<a href="https://www.facebook.com/171345632723757/" target="_blank" rel="noopener noreferrer">คุยกับแอดมิน</a>
+<footer>
+  <button type="button" data-topic="stock">เช็กสต็อกสินค้า</button>
+  <button type="button" data-topic="delivery">นัดรับ / จัดส่ง</button>
+  <button type="button" data-topic="trade">รับซื้อ / เทิร์น</button>
+  <button type="button" data-topic="installment">ผ่อนได้ไหม</button>
+  <button type="button" data-topic="warranty" hidden>ประกันเหลือเท่าไร</button>
+  <button type="button" data-topic="copy" hidden>คัดลอกข้อมูลไปถามแอดมิน</button>
+</footer>
+<a href="https://www.facebook.com/171345632723757/" target="_blank" rel="noopener noreferrer">ทักเพจ CLICKO</a>
 </dialog>
 <script>
 (()=>{
@@ -3374,6 +3383,7 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
   const topic=event.target.closest('[data-topic]');
   if(!topic)return;
   say(topic.textContent,true);
+  if(topic.dataset.topic==='installment')say('ผ่อนกับร้านได้ครับ รับสินค้าเมื่อผ่อนครบ สนใจรุ่นไหน ทักเพจเพื่อสอบถามยอดและงวดผ่อนได้เลยครับ');
   if(topic.dataset.topic==='delivery')say('นัดรับที่รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว กรุณาทักนัดเวลาก่อนครับ\nส่งด่วนในกรุงเทพฯ ผ่าน Grab หรือ Lalamove และส่งพัสดุทั่วไทยครับ');
   if(topic.dataset.topic==='trade')say('ส่งชื่อรุ่น รูปจริงพร้อมอุปกรณ์ สภาพหรือตำหนิ และประกันที่เหลือให้แอดมินทาง Messenger เพื่อประเมินราคาได้เลยครับ');
   if(topic.dataset.topic==='warranty'||topic.dataset.topic==='copy'){
@@ -3390,7 +3400,7 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
    const currentSku=sku;
    try{
     await navigator.clipboard.writeText(message);
-    if(chat.open&&sku===currentSku)say('คัดลอกแล้วครับ กด “คุยกับแอดมิน” เพื่อเปิดเพจ CLICKO แล้วแตะ “ส่งข้อความ” และวางข้อมูลสินค้าได้เลย');
+    if(chat.open&&sku===currentSku)say('คัดลอกแล้วครับ กด “ทักเพจ CLICKO” แล้วแตะ “ส่งข้อความ” และวางข้อมูลสินค้าได้เลย');
    }catch{
     if(!chat.open||sku!==currentSku)return;
     say('เลือกข้อความด้านล่างแล้วกดคัดลอกได้เลยครับ');
