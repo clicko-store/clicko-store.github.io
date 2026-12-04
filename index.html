@@ -1706,7 +1706,7 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
 <div class="home-carousel-slides"><div class="home-slide" role="group" aria-label="หน้าร้าน"><section class="home-slide-frame storefront-banner" aria-labelledby="storefront-banner-heading">
  <div class="hero04-copy">
  <strong class="hero04-brand">CLICK<span>O</span></strong>
- <h1 id="storefront-banner-heading">เกมมิ่งเกียร์และอุปกรณ์คอม</h1>
+ <h1 id="storefront-banner-heading">เกมมิ่งเกียร์<br>และอุปกรณ์คอม</h1>
  <p>มือ 1 / มือ 2</p>
  <a class="hero04-shop" href="#catalog">เลือกดูสินค้า <span aria-hidden="true">›</span></a>
 </div>
@@ -3679,33 +3679,33 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 .home-carousel .home-carousel-slides{max-width:1100px;width:100%;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
 .home-carousel .home-slide:first-child{grid-area:1/1/4/2}
 .home-carousel .storefront-banner{position:relative;isolation:isolate;background:#10141c;color:white;min-height:300px;height:100%;display:flex;align-items:center;border:1px solid #202b3e}
-.hero04-copy{padding:28px clamp(18px,3vw,38px);position:relative;z-index:2;max-width:71%}
+.hero04-copy{padding:28px clamp(18px,3vw,38px);position:relative;z-index:2;width:54%;max-width:none}
 .hero04-brand{display:block;font-weight:850;letter-spacing:.035em;font-size:20px;margin-bottom:10px}
 .hero04-brand span{color:#53a6ff}
-.hero04-copy h1{color:inherit;margin:0;font-size:clamp(26px,3.2vw,44px);line-height:1.15;letter-spacing:-.035em}
+.hero04-copy h1{color:inherit;margin:0;font-size:clamp(24px,3vw,40px);line-height:1.15;letter-spacing:-.035em}
 .hero04-copy p{margin:10px 0 16px;color:#e0e9f7}
 .hero04-shop{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 15px;border-radius:10px;background:#1267df;color:#fff!important;font-weight:750;text-decoration:none!important}
 .hero04-shop:hover{background:#1858b2}
-.hero04-visual{position:absolute;inset:0 0 0 37%;z-index:0;mask-image:linear-gradient(90deg,transparent,#000 29%)}
-.hero04-visual img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center}
+.hero04-visual{position:absolute;inset:0 0 0 51%;z-index:0;mask-image:linear-gradient(90deg,transparent,#000 19%)}
+.hero04-visual img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center right}
 .hero04-visual .store-wordmark{inset:0 0 auto 0;height:20%;opacity:.68}
 .hero04-visual .store-wordmark>div{color:rgb(163 204 255 / 14%);font-size:clamp(13px,2vw,30px)}
-.home-carousel .home-service-card{width:100%;height:100%;min-height:72px;display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:12px 16px;border:1px solid #d2dfef;border-radius:12px;text-align:left;background:#fff;color:#142238;font:inherit;font-weight:750;cursor:pointer}
-.home-carousel .home-service-card::before{content:var(--service-symbol);color:#1666d8;font-size:23px;min-width:25px;text-align:center}
-.home-carousel .home-service-card::after{content:'›';color:#1666d8;margin-left:auto;font-size:24px}
+.home-carousel .home-service-card{width:100%;height:100%;min-height:72px;display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:12px 16px;border:1px solid #d2dfef;border-radius:12px;text-align:left;background:#fff!important;color:#142238!important;-webkit-text-fill-color:#142238!important;font:inherit;font-size:clamp(15px,1.65vw,20px)!important;font-weight:750;cursor:pointer}
+.home-carousel .home-service-card::before{content:var(--service-symbol);color:#1666d8;-webkit-text-fill-color:#1666d8;font-size:23px;min-width:25px;text-align:center}
+.home-carousel .home-service-card::after{content:'›';color:#1666d8;-webkit-text-fill-color:#1666d8;margin-left:auto;font-size:24px}
 .home-slide:nth-child(2){--service-symbol:'☆'}
 .home-slide:nth-child(3){--service-symbol:'⇄'}
 .home-slide:nth-child(4){--service-symbol:'…'}
-.home-carousel .home-service-card:hover{border-color:#83b7f9;background:#f7faff}
+.home-carousel .home-service-card:hover{border-color:#83b7f9;background:#f7faff!important}
 @media(max-width:700px){
  .home-carousel .home-carousel-slides{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:6px}
  .home-carousel .home-slide:first-child{grid-area:1/1/2/4}
  .home-carousel .storefront-banner{min-height:220px}
- .hero04-copy{max-width:73%;padding:20px 13px}
+ .hero04-copy{width:57%;padding:20px 13px}
  .hero04-copy h1{font-size:clamp(20px,5vw,31px)}
- .hero04-visual{left:36%}
+ .hero04-visual{left:53%}
  .hero04-visual img{object-position:58% center}
- .home-carousel .home-service-card{flex-direction:column;justify-content:center;gap:0;min-height:62px;padding:4px;text-align:center;font-size:13px}
+ .home-carousel .home-service-card{flex-direction:column;justify-content:center;gap:0;min-height:62px;padding:4px;text-align:center;font-size:13px!important}
  .home-carousel .home-service-card::after{display:none}
 }
 </style></body></html>
