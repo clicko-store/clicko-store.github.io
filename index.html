@@ -1707,6 +1707,7 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
  <h1 id="storefront-banner-heading" class="storefront-banner-sr">ซื้อขายสบายใจ ไว้ใจ CLICKO</h1>
  <p class="storefront-banner-sr">อุปกรณ์คอมและเกมมิ่งเกียร์ มือ 1 / มือ 2 รับซื้อ ขาย และเทิร์นสินค้า</p>
  <img src="./assets/clicko-storefront-banner.webp" width="1672" height="941" alt="โลโก้คีย์แคป CLICKO บนโต๊ะเกมมิ่ง" fetchpriority="high">
+<svg class="keycap-light" viewBox="0 0 1040 585" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M518 383l56 -8 M612 369l60 -8 M701 356l57 -8 M784 344l57 -8 M863 333l53 -8 M937 322l54 -8"/></svg>
 <div class="store-wordmark" aria-hidden="true"><div><span>CLICKO · GAMING GEAR · PC PARTS ·</span><span>CLICKO · GAMING GEAR · PC PARTS ·</span></div><div><span>PC PARTS · CLICKO · GAMING GEAR ·</span><span>PC PARTS · CLICKO · GAMING GEAR ·</span></div></div>
  <a class="storefront-banner-action storefront-banner-catalog" href="#catalog" aria-label="เลือกดูสินค้า"></a>
  <a class="storefront-banner-action storefront-banner-buyback" href="#buyback" aria-label="รับซื้อ / เทิร์น"></a>
@@ -3231,7 +3232,15 @@ header .top #navbar-links .navbar-mobile-contact{display:none!important}
 .storefront-banner-action{position:absolute;top:80%;height:max(9.2%,44px);transform:translateY(-50%);border-radius:clamp(5px,1.4vw,20px);touch-action:manipulation}
 .storefront-banner-catalog{left:4.1%;width:20.2%}
 .storefront-banner-buyback{left:25.3%;width:17.5%}
-.storefront-banner-action:focus-visible{outline:3px solid #1677ff!important;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.keycap-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#34aeff;stroke-width:3.5;stroke-linecap:round;opacity:.25;filter:drop-shadow(0 0 4px #087aff)}
+@media(prefers-reduced-motion:no-preference){
+ .keycap-light{animation:clicko-key-light 5.6s ease-in-out infinite}
+ @keyframes clicko-key-light{0%,100%{opacity:.08}50%{opacity:.82}}
+}
+.storefront-banner-action{min-height:44px;z-index:2}
+.storefront-banner-catalog:focus-visible,.storefront-banner-catalog:active{box-shadow:0 0 0 2px #53adff,0 0 12px #267affaa}
+@media(hover:hover) and (pointer:fine){.storefront-banner-catalog:hover{box-shadow:0 0 0 2px #53adff,0 0 12px #267affaa}}
+.storefront-banner-action:focus-visible{outline:3px solid #1677ff!important;outline-offset:2px;box-shadow:0 0 0 2px #fff,0 0 12px #267affaa}
 </style>
 <style id="clicko-home-background">
 :root{--clicko-canvas:#F5F7FA!important}
