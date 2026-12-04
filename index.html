@@ -1752,12 +1752,10 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
 </section><section class="spotlight" aria-label="สินค้าเข้าใหม่จากรายการพร้อมขาย"><div class="shop-head"><div><span class="shop-overline">NEW ARRIVALS</span><h2>สินค้าเข้าใหม่<span>.</span></h2><p>เรียงตามวันที่เพิ่มสินค้าในระบบล่าสุด · เฉพาะสินค้าพร้อมขาย</p></div><a href="#catalog">ดูทั้งหมด ↗</a></div><div class="spotlight-grid" id="spotlight-products"></div></section><section class="catalog-area" id="catalog"><div class="catalog-heading"><div><span class="catalog-kicker">FIND YOUR GEAR</span><h2>เลือกซื้อสินค้า<span>.</span></h2></div><div class="catalog-stats"><div><strong id="stat-total">154</strong><small>สินค้าทั้งหมด</small></div><div><strong id="stat-available">—</strong><small>พร้อมขาย</small></div></div></div><div class="catalog-layout">
 <aside class="catalog-sidebar" aria-label="ค้นหา กรอง และเลือกหมวดสินค้า">
 <div class="catalog-sidebar-filters"><div class="bar"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="q" class="search" type="search" autocomplete="off" aria-label="ค้นหาสินค้า" placeholder="ค้นหาสินค้า รุ่น หรือแบรนด์..."></div><select id="brand" class="filter" aria-label="เลือกแบรนด์"><option value="">ทุกแบรนด์</option></select><select id="condition" class="filter" aria-label="ประเภทสินค้า"><option value="">มือ 1 + มือ 2</option><option value="มือ1">มือ 1</option><option value="มือ2">มือ 2</option></select><select id="availability" class="filter" aria-label="สถานะสินค้า"><option value="available">พร้อมขาย</option><option value="reserved">จองแล้ว</option><option value="all">ทุกสถานะ</option><option value="sold">ขายแล้ว</option></select><select id="sort" class="filter" aria-label="เรียงสินค้า"><option value="default">มาใหม่ล่าสุด</option><option value="low">ราคาต่ำ → สูง</option><option value="high">ราคาสูง → ต่ำ</option></select><button type="button" id="reset-filters" class="reset-filters" title="ล้างตัวกรอง">ล้างตัวกรอง</button></div></div>
-<button type="button" id="clicko-open-category-sheet" data-open-category-sheet aria-haspopup="dialog" aria-controls="clicko-category-sheet">หมวดหมู่สินค้า <span aria-hidden="true">⌄</span></button>
-<details id="catalog-categories" open>
-<summary>หมวดหมู่สินค้า</summary>
-<h3 class="catalog-sidebar-title">หมวดหมู่สินค้า</h3>
-<nav id="chips" class="chips" aria-label="เลือกหมวดหมู่สินค้า"></nav>
-</details>
+<div id="clicko-filter-categories" hidden>
+ <h3>หมวดหมู่สินค้า</h3>
+ <nav id="chips" class="chips" aria-label="เลือกหมวดหมู่สินค้า"></nav>
+</div>
 </aside>
 <div class="catalog-results"><div class="section"><h2 id="catalog-results-title" tabindex="-1">สินค้าทั้งหมด <span>/ Products</span></h2><span class="count" id="count" role="status"></span></div>
 <button type="button" id="clicko-clear-category" hidden><span id="clicko-active-category-label"></span><span class="clicko-clear-label">ดูทุกหมวด</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
@@ -2319,12 +2317,6 @@ clickoLoadAdminRows();
  const search=document.getElementById('q');
  const controls=['brand','condition','availability','sort'].map(id=>document.getElementById(id));
  const chipList=document.getElementById('chips');
- const panel=document.getElementById('catalog-categories');
- const summary=panel.querySelector('summary');
- const desktop=window.matchMedia('(min-width: 901px)');
- function syncCategoryPanel(){panel.open=desktop.matches;}
- desktop.addEventListener('change',syncCategoryPanel);
- syncCategoryPanel();
  function refresh(){draw();}
  function refreshSearch(){
   if(!clickoCategoryOptions[category])category='ทั้งหมด';
@@ -2372,10 +2364,7 @@ clickoLoadAdminRows();
   category=next;
   catalogType='';
   refresh();
-  if(!desktop.matches&&!clickoCategoryOptions[next]){
-   panel.open=false;
-   if(restoreFocus)summary.focus();
-  }else if(restoreFocus){
+  if(restoreFocus){
    chipList.querySelector('[data-cat][aria-pressed="true"]')?.focus();
   }
  });
@@ -2904,6 +2893,9 @@ function setup(){
  const catalog=document.getElementById('catalog'),bar=catalog?.querySelector('.bar');if(!bar||document.getElementById('clicko-filter-toggle'))return;
  const toggle=document.createElement('button');toggle.type='button';toggle.id='clicko-filter-toggle';toggle.className='clicko-filter-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','clicko-filter-panel');toggle.textContent='☷ ตัวกรอง';
  const panel=document.createElement('div');panel.id='clicko-filter-panel';panel.className='clicko-filter-panel';
+ const categoryPicker=document.getElementById('clicko-filter-categories');
+ panel.append(categoryPicker);
+ categoryPicker.hidden=false;
  for(const id of ['brand','condition','availability','sort','reset-filters']){const el=document.getElementById(id);if(el)panel.appendChild(el)}
  const extra=catalog.querySelector('.clicko-extra-filters');if(extra)panel.appendChild(extra);
  bar.appendChild(toggle);bar.insertAdjacentElement('afterend',panel);
@@ -3063,12 +3055,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #catalog .catalog-sidebar-filters .clicko-filter-panel.is-open,
 #catalog .catalog-sidebar-filters .clicko-filter-panel .clicko-extra-filters{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
 #catalog .catalog-sidebar-filters .clicko-filter-panel :is(select,input,button){flex:0 0 auto;width:100%;min-width:0;max-width:none}
-.catalog-sidebar details{background:#fff;border:1px solid #dce4ee;border-radius:14px;padding:6px 12px}
-.catalog-sidebar summary{cursor:pointer;padding:9px 4px;font-size:14px;font-weight:750;color:#182335}
-.catalog-sidebar-title{display:none;margin:6px 4px 10px;font-size:14px;color:#182335}
+#clicko-filter-categories{width:100%;min-width:0}
+#clicko-filter-categories h3{margin:0 0 5px;font-size:14px;color:#182335}
 #catalog .catalog-sidebar #chips.chips{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:6px!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:4px 0 6px!important}
 #catalog .catalog-sidebar #chips.chips .chip{text-align:left;width:100%;min-height:40px;white-space:normal!important}
-#catalog #chips .clicko-category-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;padding:8px;border-radius:12px;background:#f1f5fb}
+#catalog #chips .clicko-category-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0;padding:6px;border-radius:12px;background:#f1f5fb}
 #catalog #chips .clicko-category-options [data-catalog-type="soundcard"]{grid-column:span 2}
 #catalog #chips .clicko-category-options button{min-height:44px;max-width:100%;padding:5px 9px;border:1px solid #dce4ee!important;border-radius:9px;background:#fff!important;color:#23334b!important;box-shadow:none!important;font-family:inherit;font-size:12px;font-weight:600;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
 #catalog #chips .clicko-category-options button[aria-pressed="true"]{background:#e0edff!important;color:#1556ac!important;border-color:#b4cff5!important}
@@ -3077,9 +3068,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(min-width:901px){
  .catalog-layout{display:grid;grid-template-columns:clamp(180px,17vw,225px) minmax(0,1fr);align-items:start;gap:20px}
  .catalog-sidebar{margin:0}
- .catalog-sidebar details{padding:12px}
- .catalog-sidebar summary{display:none}
- .catalog-sidebar-title{display:block}
 }
 @media(min-width:901px) and (max-width:1199px){
  #catalog .catalog-results #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -3359,12 +3347,6 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
  background:var(--sheet-blue);color:#fff;font-weight:750;overflow-wrap:anywhere
 }
 @media(max-width:900px){
- #catalog #catalog-categories{display:none}
- #clicko-open-category-sheet{
-  display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;
-  padding:8px 12px;border:1px solid #dbe4f0;border-radius:12px;background:#fff;color:#151c29;
-  font:inherit;font-size:.875rem;font-weight:750;cursor:pointer
- }
  #catalog .catalog-results .section{scroll-margin-top:100px}
 }
 @media(prefers-reduced-motion:no-preference){
