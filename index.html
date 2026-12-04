@@ -3075,6 +3075,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const home=document.querySelector('.home-carousel');
  const slides=[...home.querySelectorAll('.home-slide')];
  const labels=['จุดเด่นร้าน','รับซื้อ / เทิร์น','รีวิวร้าน'];
+ const serviceIcons=['☆','⇄','…'];
  const dialog=document.createElement('dialog');
  dialog.className='home-service-dialog';
  const close=document.createElement('button');
@@ -3100,7 +3101,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const button=document.createElement('button');
   button.type='button';
   button.className='home-service-card';
-  button.textContent=item.label;
+  const icon=document.createElement('span');
+  icon.className='home-service-icon';
+  icon.setAttribute('aria-hidden','true');
+  icon.textContent=serviceIcons[index];
+  const label=document.createElement('span');
+  label.className='home-service-label';
+  label.textContent=item.label;
+  button.append(icon,label);
   button.setAttribute('aria-haspopup','dialog');
   button.onclick=()=>open(item);
   slide.append(button);
@@ -3635,11 +3643,14 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 .hero04-visual .store-wordmark{inset:0 0 auto 0;height:20%;opacity:.68}
 .hero04-visual .store-wordmark>div{color:rgb(163 204 255 / 14%);font-size:clamp(13px,2vw,30px)}
 .home-carousel .home-service-card{width:100%;height:100%;min-height:72px;display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:12px 16px;border:1px solid #cbd9ec!important;border-radius:12px;text-align:left;background:#fff!important;color:#142238!important;-webkit-text-fill-color:#142238!important;font:inherit;font-size:clamp(15px,1.65vw,20px)!important;font-weight:750;cursor:pointer}
-.home-carousel .home-service-card::before{content:var(--service-symbol);color:#1666d8;-webkit-text-fill-color:#1666d8;font-size:23px;min-width:25px;text-align:center}
+.home-carousel .home-service-icon{
+ flex:none;display:grid;place-items:center;width:38px;height:38px;
+ border-radius:10px;background:#eaf3ff;color:#1666d8;
+ -webkit-text-fill-color:#1666d8;font-size:25px;line-height:1
+}
+.home-carousel .home-service-label{min-width:0;line-height:1.25;overflow-wrap:anywhere}
+.home-carousel .home-service-card{box-shadow:0 2px 8px #24487812}
 .home-carousel .home-service-card::after{content:'›';color:#1666d8;-webkit-text-fill-color:#1666d8;margin-left:auto;font-size:24px}
-.home-slide:nth-child(2){--service-symbol:'☆'}
-.home-slide:nth-child(3){--service-symbol:'⇄'}
-.home-slide:nth-child(4){--service-symbol:'…'}
 .home-carousel .home-service-card:focus-visible{border-color:#5b9df2!important;outline:2px solid #80b5fb;outline-offset:1px}
 @media(hover:hover) and (pointer:fine){
  .home-carousel .home-service-card:hover{border-color:#83b7f9!important;background:#f7faff!important;outline:none}
@@ -3653,7 +3664,12 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
  .hero04-copy h1{font-size:clamp(20px,5vw,31px)}
  .hero04-visual{left:53%}
  .hero04-shop{padding-inline:14px;min-height:48px}
- .home-carousel .home-service-card{flex-direction:column;justify-content:center;gap:0;min-height:62px;padding:4px;text-align:center;font-size:13px!important}
+ .home-carousel .home-service-card{
+  flex-direction:column;justify-content:center;gap:6px;min-height:79px;
+  padding:7px 3px;text-align:center;font-size:clamp(12px,3.4vw,14px)!important
+ }
+ .home-carousel .home-service-icon{width:33px;height:33px;font-size:23px}
+ .home-carousel .home-service-card:active{background:#edf5ff!important;border-color:#83b7f9!important}
  .home-carousel .home-service-card::after{display:none}
 }
 </style><style id="clicko-storefront-typography">
