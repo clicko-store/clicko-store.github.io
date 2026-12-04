@@ -3127,10 +3127,41 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const slides=[...carousel.querySelectorAll('.home-slide')];
  const buttons=[...carousel.querySelectorAll('[data-home-slide]')];
  const anchors={'#buyback':2,'#reviews':3};
+ const desktop=matchMedia('(min-width:960px)');
+ const compactLabels=['รับซื้อ / เทิร์น','เครดิตและรีวิวร้าน'];
+ const detail=document.createElement('dialog');
+ detail.className='home-service-dialog';
+ const dismiss=document.createElement('button');
+ dismiss.type='button';dismiss.textContent='ปิด';
+ dismiss.onclick=()=>detail.close();
+ detail.append(dismiss);
+ carousel.append(detail);
+ let expanded=null;
+ slides.slice(2).forEach((slide,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='home-service-card';
+  button.textContent=compactLabels[i]+' ↗';
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick=()=>{
+   expanded=slide;
+   const frame=slide.querySelector('.home-slide-frame');
+   detail.setAttribute('aria-label',compactLabels[i]);
+   detail.append(frame);
+   detail.showModal();
+  };
+  slide.append(button);
+ });
+ detail.addEventListener('close',()=>{
+  if(expanded){expanded.prepend(detail.querySelector('.home-slide-frame'));expanded=null}
+ });
  let current=0;
  function show(index){
   current=(index+slides.length)%slides.length;
-  slides.forEach((slide,i)=>{slide.hidden=i!==current;});
+  slides.forEach((slide,i)=>{
+   slide.hidden=!desktop.matches&&i!==current;
+   if(desktop.matches)slide.removeAttribute('aria-roledescription');else slide.setAttribute('aria-roledescription','สไลด์');
+  });
+  if(desktop.matches)carousel.removeAttribute('aria-roledescription');else carousel.setAttribute('aria-roledescription','Carousel');
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
  }
  carousel.addEventListener('click',event=>{
@@ -3140,13 +3171,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  });
  document.addEventListener('click',event=>{
   const hash=event.target.closest('a')?.getAttribute('href');
-  if(Object.hasOwn(anchors,hash))show(anchors[hash]);
+  if(Object.hasOwn(anchors,hash)){
+   show(anchors[hash]);
+   if(desktop.matches&&!detail.open){event.preventDefault();slides[current].querySelector('.home-service-card').click()}
+  }
  });
  function revealHash(){
   if(!Object.hasOwn(anchors,location.hash))return;
   show(anchors[location.hash]);
-  document.getElementById(location.hash.slice(1)).scrollIntoView();
+  if(desktop.matches&&!detail.open)slides[current].querySelector('.home-service-card').click();
+  else document.getElementById(location.hash.slice(1)).scrollIntoView();
  }
+ desktop.addEventListener('change',()=>{
+  if(detail.open)detail.close();
+  show(current);
+ });
+ let touch=null;
+ const deck=carousel.querySelector('.home-carousel-slides');
+ deck.addEventListener('touchstart',event=>{
+  touch=!desktop.matches&&event.touches.length===1?event.touches[0]:null;
+ },{passive:true});
+ deck.addEventListener('touchcancel',()=>{touch=null});
+ deck.addEventListener('touchend',event=>{
+  if(!touch)return;
+  const dx=event.changedTouches[0].clientX-touch.clientX,dy=event.changedTouches[0].clientY-touch.clientY;
+  touch=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(current+(dx<0?1:-1));
+ },{passive:true});
+ show(current);
  window.addEventListener('hashchange',revealHash);
  revealHash();
 })();
@@ -3629,4 +3681,20 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 @keyframes service-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px),(pointer:coarse),(prefers-reduced-motion:reduce){.store-wordmark>div{animation:none}}
 @media(max-width:600px){#service-ticker{gap:4px;padding-inline:6px}#service-ticker img{width:28px;height:28px}.service-lines{font-size:13px}}
-</style></body></html>
+</style><style>
+.home-service-card{display:none}
+.home-service-dialog{width:min(92vw,920px);max-height:92dvh;border:0;border-radius:18px;padding:10px;background:#fff}
+.home-service-dialog::backdrop{background:#101e32aa}
+.home-service-dialog>button{display:block;margin:0 0 6px auto;padding:8px 16px;min-height:44px;border:0;border-radius:10px;font:inherit;cursor:pointer}
+@media(min-width:960px){
+ .home-carousel .home-carousel-slides{width:min(100%,1100px);display:grid;gap:12px;grid-template-columns:minmax(0,3fr) repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
+ .home-carousel .home-slide{grid-area:auto}
+ .home-carousel .home-slide:first-child{grid-area:1/1/3/2;align-self:center}
+ .home-carousel .home-slide:nth-child(2){grid-area:1/2/2/4}
+ .home-carousel .home-carousel-controls,.home-slide:nth-child(n+3)>.home-slide-frame{display:none}
+ .home-service-card{position:relative;display:flex;align-items:flex-end;width:100%;height:100%;min-height:90px;padding:16px;border:0;border-radius:16px;text-align:left;line-height:1.3;font-family:inherit;font-weight:700;font-size:clamp(14px,1.3vw,19px);color:#fff;background:linear-gradient(0deg,#0c2440 0%,#132e4be8 50%,#15263cb0),url('./assets/clicko-buyback-banner.webp') center/cover;cursor:pointer}
+ .home-slide:last-child .home-service-card{background-image:linear-gradient(0deg,#123783 0%,#15429be8 50%,#173d8ac9),url('./assets/clicko-reviews.webp')}
+ .home-service-card:hover,.home-service-card:focus-visible{box-shadow:0 0 0 2px #76b6ff}
+}
+</style>
+</body></html>
