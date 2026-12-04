@@ -2209,7 +2209,7 @@ clickoLoadAdminRows();
   grid.innerHTML=selected.map(p=>{
    const spec=clickoSpecs(p);
    const used=p.condition==='มือ2'||p.condition==='มือ 2';
-   return '<article class="spotlight-card"><a class="spotlight-link" href="?product='+encodeURIComponent(p.id)+'" data-sku="'+esc(p.id)+'" aria-label="ดูรายละเอียด '+esc(p.name)+'"><div class="spotlight-visual">'+'<span class="spotlight-placeholder" aria-hidden="true">'+(symbols[p.category]||'▦')+'</span>'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<small class="'+(used?'spotlight-used':'spotlight-new')+'">'+(used?'มือ 2':'มือ 1')+'</small></div><div class="spotlight-details"><span class="spotlight-cat">'+esc(p.category)+'</span><span class="spotlight-name">'+esc(p.name)+'</span>'+(spec?'<span class="spotlight-spec">'+esc(spec)+'</span>':'')+'<span class="spotlight-price">฿'+p.price.toLocaleString('th-TH')+'</span><span class="spotlight-action">ดูรายละเอียดสินค้า ↗</span></div></a></article>';
+   return '<article class="spotlight-card'+(used?'':' spotlight-card-new')+'"><a class="spotlight-link" href="?product='+encodeURIComponent(p.id)+'" data-sku="'+esc(p.id)+'" aria-label="ดูรายละเอียด '+esc(p.name)+'"><div class="spotlight-visual">'+'<span class="spotlight-placeholder" aria-hidden="true">'+(symbols[p.category]||'▦')+'</span>'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<small class="'+(used?'spotlight-used':'spotlight-new')+'">'+(used?'มือ 2':'มือ 1')+'</small></div><div class="spotlight-details"><span class="spotlight-cat">'+esc(p.category)+'</span><span class="spotlight-name">'+esc(p.name)+'</span>'+(spec?'<span class="spotlight-spec">'+esc(spec)+'</span>':'')+'<span class="spotlight-price">฿'+p.price.toLocaleString('th-TH')+'</span><span class="spotlight-action">ดูรายละเอียดสินค้า ↗</span></div></a></article>';
   }).join('');
   grid.closest('.spotlight').hidden=selected.length===0;
  }
@@ -3168,6 +3168,34 @@ header .top #navbar-links .navbar-mobile-contact{display:none!important}
  #spotlight-products .spotlight-name{font-size:13px!important;line-height:1.32!important}
  #spotlight-products .spotlight-price{font-size:19px!important;padding-top:3px!important}
  #spotlight-products .spotlight-action{min-height:44px;padding:6px 4px!important}
+  #spotlight-products .spotlight-card-new {
+    border-color: #b7cfe3 !important;
+    background: #eaf5ff !important;
+  }
+  #spotlight-products .spotlight-card-new .spotlight-visual {
+    background: #c5e4fb !important;
+    border-bottom-color: #d4e8f8;
+  }
+  #spotlight-products .spotlight-card-new .spotlight-visual img {
+    background: transparent !important;
+  }
+  #spotlight-products .spotlight-card-new .spotlight-details {
+    background: #eaf5ff;
+  }
+  #spotlight-products .spotlight-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 2.64em !important;
+  }
+  #spotlight-products .spotlight-card .spotlight-link :is(.spotlight-price, .spotlight-action) {
+    color: #0758a8 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  #spotlight-products .spotlight-card .spotlight-link .spotlight-action {
+    background: #c9e4fa;
+  }
 }
 
 </style><style id="clicko-pickup-styles">
