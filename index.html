@@ -1742,8 +1742,7 @@ html body .spotlight .spotlight-grid .spotlight-card{border-color:#e1e6ec!import
 </div>
 </section><aside id="service-ticker" aria-label="บริการร้าน CLICKO">
 <img width="32" height="32" alt="" src="data:image/webp;base64,UklGRqQBAABXRUJQVlA4IJgBAACQCACdASowADAAPqlInkqmJCKhqrVcAMAVCWkAA+eHHtaCPen4WGtQOjalMbTz04q1HHpTyDaWQbKfoRGx5aUjc/+WbMiP7zwZZrx+AAD+/tdmrJxZb0Rk88xZ+7S3LKQMgMZUuilJ3ya9bzgYWFIpsVUGkYIRw3x76mhYOtbKR7XDllzjTvie2hfcroT5/TFp93J1L9q1QQdNbP6g+saydiK1qiVa7MaWX4f8XL+JUl5l7+M8ZmwdVOZp/Lx63Fmwo5lIRDhIqzFvjha5xIiwr32WIZPBu7+cSBnJ/uWr/4Pmb2JN/g77G4yz5gG6jWv9jMLiG8OpWsL8sb9ZpUj7LY6UpmAr9rQppwQ16NuBnMPA+PXlLdeiFOw3WE1l+H2Md1UOQ97ozRYKGBd+sOPqrTIbBtc/KGZZylnliIblDeJpmJ69FgSRkbn434Hotqzhk0EbRKgLReUq46/30M2f1biIOynIlvofHpzDceRAMBpuWKHOK7vjJmf9Y31wrGhPtQstutLQ1T+BDxduoBRCbbIZbYwQAAA=">
-<div class="service-lines"><span>รับซื้อ • เทิร์น • แลกเปลี่ยน Gaming Gear และ PC Parts</span><span hidden>นัดรับ รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว</span><span hidden>ส่งด่วนในกรุงเทพฯ • ส่งพัสดุทั่วไทย</span><span hidden>ผ่อนกับร้านได้ • รับสินค้าเมื่อผ่อนครบ</span></div>
-<button type="button" data-pause>หยุด</button><button type="button" data-next aria-label="ดูข้อความถัดไป">ถัดไป ›</button>
+<div class="service-lines"><div class="service-track"><div class="service-group"><span>รับซื้อ • เทิร์น • แลกเปลี่ยน Gaming Gear และ PC Parts</span><span>นัดรับ รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว</span><span>ส่งด่วนในกรุงเทพฯ • ส่งพัสดุทั่วไทย</span><span>ผ่อนกับร้านได้ • รับสินค้าเมื่อผ่อนครบ</span></div><div class="service-group" aria-hidden="true"><span>รับซื้อ • เทิร์น • แลกเปลี่ยน Gaming Gear และ PC Parts</span><span>นัดรับ รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว</span><span>ส่งด่วนในกรุงเทพฯ • ส่งพัสดุทั่วไทย</span><span>ผ่อนกับร้านได้ • รับสินค้าเมื่อผ่อนครบ</span></div></div></div>
 </aside><section class="spotlight" aria-labelledby="featured-heading" hidden>
  <div class="shop-head"><div><h2 id="featured-heading">สินค้าแนะนำ<span>.</span></h2></div><a href="#catalog">ดูทั้งหมด ↗</a></div>
  <div class="spotlight-grid" id="featured-products"></div>
@@ -3611,40 +3610,14 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 .store-wordmark>div{width:max-content;display:flex;color:rgb(43 77 126 / 8%);font:900 clamp(20px,3.8vw,58px)/1 system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap;animation:store-drift 65s linear infinite}
 .store-wordmark span{padding-right:.45em}
 .store-wordmark>div:nth-child(2){animation-direction:reverse;animation-delay:-19s}
-.store-wordmark.still>div{animation-play-state:paused}
 @keyframes store-drift{to{transform:translateX(-50%)}}
 #service-ticker{display:flex;align-items:center;gap:8px;margin:8px auto 20px;max-width:1100px;padding:4px 12px;border:1px solid #d5e5f6;border-radius:12px;background:#edf5ff;color:#173c69}
 #service-ticker img{flex:none;mix-blend-mode:multiply}
-.service-lines{flex:1;min-width:0;display:grid;overflow:hidden;font-size:14px;font-weight:650}
-.service-lines span{grid-area:1/1}
-.service-lines span[hidden]{display:block;visibility:hidden}
-#service-ticker button{background:transparent;color:#164b91;border:0;border-radius:8px;min-height:44px;min-width:44px;font:inherit;cursor:pointer}
-#service-ticker button:focus-visible{outline:2px solid #145dd0}
-@media(prefers-reduced-motion:no-preference){.service-lines span:not([hidden]){animation:service-enter .34s ease-out}@keyframes service-enter{from{opacity:0;transform:translateX(14px)}}}
+.service-lines{flex:1;min-width:0;overflow:hidden;font-size:14px;font-weight:650}
+.service-track{display:flex;width:max-content;animation:service-scroll 48s linear infinite}
+.service-group{display:flex;align-items:center;flex:none;white-space:nowrap}
+.service-group span::after{content:"";display:inline-block;width:4px;height:4px;vertical-align:middle;margin:0 22px;border-radius:50%;background:#7c9bbb}
+@keyframes service-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px),(pointer:coarse),(prefers-reduced-motion:reduce){.store-wordmark>div{animation:none}}
-@media(max-width:600px){#service-ticker{gap:4px;padding-inline:6px}#service-ticker img{width:28px;height:28px}.service-lines,#service-ticker button{font-size:13px}}
-</style><script>(()=>{
- const bar=document.getElementById('service-ticker');
- const pattern=document.querySelector('.store-wordmark');
- const lines=Array.from(bar.querySelectorAll('.service-lines span'));
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const pause=bar.querySelector('[data-pause]');
- let paused=motion.matches,index=0,timer;
- function next(){
-  lines[index].hidden=true;
-  index=(index+1)%lines.length;
-  lines[index].hidden=false;
- }
- function sync(){
-  clearInterval(timer);
-  pattern.classList.toggle('still',paused);
-  pause.textContent=paused?'เล่น':'หยุด';
-  pause.setAttribute('aria-label',paused?'เล่นข้อความอัตโนมัติ':'หยุดข้อความอัตโนมัติ');
-  if(!paused&&!document.hidden)timer=setInterval(next,5000);
- }
- pause.onclick=()=>{paused=!paused;sync()};
- bar.querySelector('[data-next]').onclick=()=>{next();sync()};
- motion.addEventListener('change',()=>{paused=motion.matches;sync()});
- document.addEventListener('visibilitychange',sync);
- sync();
-})();</script></body></html>
+@media(max-width:600px){#service-ticker{gap:4px;padding-inline:6px}#service-ticker img{width:28px;height:28px}.service-lines{font-size:13px}}
+</style></body></html>
