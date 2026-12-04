@@ -3175,12 +3175,17 @@ header .top #navbar-links .navbar-mobile-contact{display:none!important}
   #spotlight-products .spotlight-card-new .spotlight-visual {
     background: #c5e4fb !important;
     border-bottom-color: #d4e8f8;
+    isolation: isolate;
+  }
+  #spotlight-products .spotlight-card-new .spotlight-visual:has(img) .spotlight-placeholder {
+    visibility: hidden;
   }
   #spotlight-products .spotlight-card-new .spotlight-visual img {
     background: transparent !important;
+    mix-blend-mode: multiply;
   }
   #spotlight-products .spotlight-card-new .spotlight-details {
-    background: #eaf5ff;
+    background: #eaf5ff !important;
   }
   #spotlight-products .spotlight-name {
     display: -webkit-box;
