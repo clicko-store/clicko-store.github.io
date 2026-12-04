@@ -3689,14 +3689,12 @@ body,button,input,select,textarea{font-family:var(--clicko-font)!important}
  .category-shortcut:hover{transform:translateY(-3px)}
  .category-shortcut:hover img{transform:scale(1.035)}
 }
-@media(max-width:820px){
- .category-shortcuts-grid{
-  grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(136px,43%,214px);
-  overflow-x:auto;scroll-snap-type:x mandatory;
-  overscroll-behavior-inline:contain;scrollbar-width:thin
- }
- .category-shortcut{scroll-snap-align:start}
- .category-shortcut-label{font-size:14px;padding-inline:7px}
+@media(max-width:700px){
+ .category-shortcuts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .category-shortcut{border-radius:11px}
+ .category-shortcut-art{aspect-ratio:1.2}
+ .category-shortcut-label{min-height:44px;font-size:clamp(12px,3.4vw,14px);padding:5px;gap:3px}
+ .category-shortcut-arrow{width:17px;height:17px;font-size:18px}
  .category-shortcuts .shop-head a{font-size:12px;white-space:normal}
 }
 </style>
