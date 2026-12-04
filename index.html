@@ -3665,7 +3665,12 @@ html:has(#clicko-category-sheet[open]){overflow:hidden}
 .storefront-banner-action span{display:none}
 @media(min-width:960px){
  .home-carousel .storefront-banner{height:clamp(360px,34vw,390px);display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:12px;padding:36px 4%;background:#f4f6fb;isolation:isolate}
- .storefront-banner .hero-art{position:absolute;z-index:-1;inset:auto 0 auto auto;top:50%;width:100%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent 43%,black 49%)}
+ .storefront-banner .hero-art{
+  position:absolute;z-index:-1;inset:50% 3% auto auto;width:102%;transform:translateY(-50%);
+  mask-image:linear-gradient(90deg,transparent 43%,#000 51%,#000 96%,transparent),
+             linear-gradient(180deg,transparent,#000 9%,#000 87%,transparent);
+  mask-composite:intersect
+ }
  .storefront-banner .storefront-banner-sr{position:static;clip-path:none;width:100%;height:auto;white-space:normal;margin:0;overflow:visible}
  .storefront-banner h1.storefront-banner-sr{font-size:clamp(38px,4vw,52px);line-height:1.15;font-weight:800;letter-spacing:-.04em}
  .storefront-banner h1 span{display:block}
