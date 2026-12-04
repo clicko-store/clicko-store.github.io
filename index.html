@@ -3694,8 +3694,22 @@ body,button,input,select,textarea{font-family:var(--clicko-font)!important}
  .category-shortcut{border-radius:11px}
  .category-shortcut-art{aspect-ratio:1.2}
  .category-shortcut-label{min-height:44px;font-size:clamp(12px,3.4vw,14px);padding:5px;gap:3px}
- .category-shortcut-arrow{width:17px;height:17px;font-size:18px}
+ .category-shortcut-arrow{
+  width:20px;height:20px;border:1px solid #c6defb;border-radius:6px;
+  background:#eaf4ff;color:#1458b8;font-size:18px;box-shadow:0 1px 2px #21579116
+ }
+ .category-shortcut:active .category-shortcut-arrow{background:#145fcf;color:#fff}
  .category-shortcuts .shop-head a{font-size:12px;white-space:normal}
+}
+</style>
+<style id="clicko-mobile-category-icon-card">
+.clicko-mobile-bottom [data-mobile-nav="category"] .clicko-mobile-icon{
+ display:block;width:28px;height:28px;padding:4px;
+ border:1px solid #c6defb;border-radius:8px;
+ background:#eaf4ff;color:#1458b8;box-shadow:0 1px 2px #21579116
+}
+.clicko-mobile-bottom [data-mobile-nav="category"]:is(:focus-visible,:active) .clicko-mobile-icon{
+ background:#145fcf;color:#fff;border-color:#145fcf
 }
 </style>
 <style id="clicko-mobile-chat-compact">
