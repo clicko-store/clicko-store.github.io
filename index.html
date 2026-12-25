@@ -1733,7 +1733,7 @@ body>header .top .logo .xmas-hat{position:absolute!important;left:1%;top:0;width
 #xmas .slides button[aria-pressed=true]:after{width:25px;background:white}
 
 #catalog #grid .card,#spotlight-products .spotlight-card{position:relative;border:1px solid #bbdcff!important}
-#catalog #grid .card::after,#spotlight-products .spotlight-card::after{content:"";position:absolute;pointer-events:none;width:64px;height:20px;left:calc(50% - 32px);top:-5px;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 20'%3E%3Cpath fill='%23f6fcff' stroke='%23b9dbff' d='M1 14Q3 5 14 6Q22 -3 35 5Q43 1 50 7Q64 2 76 10Q76 13 62 12Q58 20 54 13L31 12Q25 23 21 13Q10 12 1 16Z'/%3E%3C/svg%3E") center/contain no-repeat}
+
 @media(min-width:1024px){#catalog .catalog-results #grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:700px){#catalog .catalog-results #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:790px){
@@ -2252,7 +2252,9 @@ clickoLoadAdminRows();
   grid.innerHTML=selected.map(p=>{
    const spec=clickoSpecs(p);
    const used=p.condition==='มือ2'||p.condition==='มือ 2';
-   return '<article class="spotlight-card"><a class="spotlight-link" href="?product='+encodeURIComponent(p.id)+'" data-sku="'+esc(p.id)+'" aria-label="ดูรายละเอียด '+esc(p.name)+'"><div class="spotlight-visual">'+'<span class="spotlight-placeholder" aria-hidden="true">'+(symbols[p.category]||'▦')+'</span>'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<small class="'+(used?'spotlight-used':'spotlight-new')+'">'+(used?'มือ 2':'มือ 1')+'</small></div><div class="spotlight-details"><span class="spotlight-cat">'+esc(p.category)+'</span><span class="spotlight-name">'+esc(p.name)+'</span>'+(spec?'<span class="spotlight-spec">'+esc(spec)+'</span>':'')+'<span class="spotlight-price">฿'+p.price.toLocaleString('th-TH')+'</span><span class="spotlight-action">ดูรายละเอียดสินค้า ↗</span></div></a></article>';
+   const age=Date.now()-Date.parse(p.created_at||'');
+   const ribbon=age>=0 && age<=3*86400000?'<span class="ice-new">NEW</span>':'';
+   return '<article class="spotlight-card"><a class="spotlight-link" href="?product='+encodeURIComponent(p.id)+'" data-sku="'+esc(p.id)+'" aria-label="ดูรายละเอียด '+esc(p.name)+'"><div class="spotlight-visual">'+'<span class="spotlight-placeholder" aria-hidden="true">'+(symbols[p.category]||'▦')+'</span>'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<small class="'+(used?'spotlight-used':'spotlight-new')+'">'+(used?'มือ 2':'มือ 1')+'</small>'+ribbon+'</div><div class="spotlight-details"><span class="spotlight-cat">'+esc(p.category)+'</span><span class="spotlight-name">'+esc(p.name)+'</span>'+(spec?'<span class="spotlight-spec">'+esc(spec)+'</span>':'')+'<span class="spotlight-price">฿'+p.price.toLocaleString('th-TH')+'</span><span class="spotlight-action">ดูรายละเอียดสินค้า ↗</span></div></a></article>';
   }).join('');
   grid.closest('.spotlight').hidden=selected.length===0;
  }
@@ -3840,4 +3842,53 @@ for(let n=0;n<48;n++){
 
 banner.querySelectorAll('.slides button').forEach((button,i)=>button.addEventListener('click',()=>slide(i)))
 })();
-</script></body></html>
+</script><style id="clicko-ice-blue">
+/* Christmas | Ice Blue */
+#catalog #grid .card,#spotlight-products .spotlight-card{
+ position:relative;isolation:isolate;overflow:hidden!important;
+ background:linear-gradient(155deg,#c7ecff,#fff 48%,#f6fcff 72%,#d8f1ff)!important;
+ border:1.5px solid #69c7ff!important;box-shadow:0 3px 11px #009bff22,inset 0 0 0 2px #ffffffab!important;
+}
+#catalog #grid .card .info,#spotlight-products .spotlight-card :is(.spotlight-link,.spotlight-details){background:transparent!important}
+#catalog #grid .card .pic,#spotlight-products .spotlight-card .spotlight-visual{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 65%,white 56%,#effaff 70%,#a4deff 100%)!important;border:0!important;
+}
+#catalog #grid .card .pic img,#spotlight-products .spotlight-card .spotlight-visual img{
+ mix-blend-mode:multiply;background:transparent!important;transition:transform .25s ease!important;
+}
+#spotlight-products .spotlight-visual:has(img) .spotlight-placeholder{visibility:hidden}
+#catalog #grid .card .pic:after,#spotlight-products .spotlight-card .spotlight-visual:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ --flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='white' stroke-width='1.7' fill='none' stroke-linecap='round'%3E%3Cpath id='s' d='M20 2v36M15 6l5 5 5-5M15 34l5-5 5 5'/%3E%3Cuse href='%23s' transform='rotate(60 20 20)'/%3E%3Cuse href='%23s' transform='rotate(120 20 20)'/%3E%3C/g%3E%3C/svg%3E");
+ background:var(--flake) 3% 85%/9% auto no-repeat,var(--flake) 96% 35%/8% auto no-repeat,linear-gradient(180deg,#64c5ff44,transparent 25%),linear-gradient(90deg,#75caff4a,transparent 15%,transparent 85%,#75caff4a);
+}
+#catalog #grid .card::after,#spotlight-products .spotlight-card::after{
+ content:"";position:absolute;inset:0 0 auto;pointer-events:none;height:13px;z-index:4;
+ background:radial-gradient(ellipse 24px 8px at 8px 0,#fff 75%,transparent 82%),radial-gradient(ellipse 16px 6px at 31px 0,#fff 75%,transparent 84%),radial-gradient(ellipse 30px 8px at 99% 0,#fff 76%,transparent 84%),radial-gradient(ellipse 13px 5px at 91% 0,#fff 75%,transparent 85%);
+ filter:drop-shadow(0 1px 1px #7ebeea88)
+}
+#catalog #grid .card .clicko-condition-banner,#spotlight-products .spotlight-visual small{
+ position:absolute!important;top:10px!important;left:8px!important;right:auto!important;z-index:3!important;border-radius:20px!important;
+ width:auto!important;min-height:0!important;height:auto!important;line-height:1.4!important;padding:4px 10px!important;
+ font-size:12px!important;font-weight:700!important;color:white!important;background:linear-gradient(115deg,#044bad,#0076e2)!important;border:0!important;
+}
+#catalog #grid .card .clicko-condition-banner.used,#spotlight-products .spotlight-visual small.spotlight-used{background:#dceaf7!important;color:#1e405f!important;box-shadow:inset 0 0 0 1px #98bede!important}
+#catalog #grid .card .clicko-condition-banner :is(strong,.condition-symbol){color:inherit!important;-webkit-text-fill-color:currentColor!important}
+#catalog #grid .card .pic .clicko-new-tag,#spotlight-products .spotlight-visual .ice-new{
+ position:absolute!important;top:10px!important;right:8px!important;z-index:3!important;
+ padding:4px 7px 8px!important;color:white!important;background:linear-gradient(135deg,#fa2642,#c70020)!important;
+ font:800 11px/1.1 Arial,sans-serif!important;letter-spacing:.04em;border-radius:2px!important;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)
+}
+#catalog #grid .card .price:not(.unpriced),#spotlight-products .spotlight-details .spotlight-price{color:#075ac8!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #catalog #grid .card:hover,#spotlight-products .spotlight-card:hover{border-color:#009cff!important;box-shadow:0 4px 18px #009bff42!important}
+ #catalog #grid .card:hover .pic img,#spotlight-products .spotlight-card:hover .spotlight-visual img{transform:scale(1.03)!important}
+}
+@media(max-width:700px){
+ #catalog #grid .card .clicko-condition-banner,#spotlight-products .spotlight-visual small{padding:3px 7px!important;font-size:11px!important;left:5px!important;top:8px!important}
+ #catalog #grid .card .pic .clicko-new-tag,#spotlight-products .spotlight-visual .ice-new{font-size:10px!important;right:5px!important;top:8px!important;padding:3px 5px 6px!important}
+ #spotlight-products .spotlight-card .spotlight-visual img,#catalog #grid .card .pic img{padding-top:28px!important}
+}
+</style>
+</body></html>
