@@ -3998,4 +3998,40 @@ banner.querySelectorAll('.slides button').forEach((button,i)=>button.addEventLis
 }
 @media(prefers-reduced-motion:reduce){#service-ticker::after{animation:none}}
 </style>
+<style id="clicko-category-christmas">
+.category-shortcuts .category-shortcut{
+ position:relative;isolation:isolate;border-color:#78caff;background:#f2faff;color:#0c3264!important;
+ box-shadow:0 3px 10px #067cd51c
+}
+.category-shortcuts .category-shortcut-art{position:relative;isolation:isolate}
+.category-shortcut-art::before,.category-shortcut-art::after,.category-shortcuts-grid .category-shortcut::after{
+ content:"";position:absolute;pointer-events:none;z-index:1
+}
+.category-shortcut-art::before{
+ inset:0;box-shadow:inset 0 0 22px #34baff45,inset 0 1px 3px #fff;
+ background:radial-gradient(circle at 20% 19%,#fff 1px,transparent 2px),radial-gradient(circle at 83% 75%,#fff 1px,transparent 2px),linear-gradient(180deg,#6dcaff54,transparent 26%,transparent 82%,#edfaff99)
+}
+.category-shortcut-art::after{
+ inset:0;background:var(--cat-flake) 6% 19%/11% auto no-repeat,var(--cat-flake) 95% 91%/8% auto no-repeat;
+ --cat-flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'%3E%3Cpath id='s' d='M20 2v36M15 6l5 5 5-5M15 34l5-5 5 5'/%3E%3Cuse href='%23s' transform='rotate(60 20 20)'/%3E%3Cuse href='%23s' transform='rotate(120 20 20)'/%3E%3C/g%3E%3C/svg%3E");
+ filter:drop-shadow(0 1px 2px #268fc648)
+}
+.category-shortcuts-grid .category-shortcut::after{
+ inset:0 0 auto;height:clamp(23px,2.65vw,39px);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 40'%3E%3Cpath fill='white' d='M0 0H76V16Q68 8 59 11Q49 14 41 7Q33 5 26 7T0 0'/%3E%3Cpath fill='%230a7766' stroke='%23ffdf82' stroke-width='1' d='M53 15Q46 3 37 7Q37 12 27 14Q37 16 36 21Q45 16 53 15M55 14Q68 12 67 21Q63 23 66 33Q60 29 57 31Q59 22 55 14'/%3E%3Cg fill='%23d81035' stroke='%23fff' stroke-width='1'%3E%3Ccircle cx='49' cy='16' r='5'/%3E%3Ccircle cx='56' cy='12' r='5'/%3E%3Ccircle cx='56' cy='21' r='5'/%3E%3C/g%3E%3C/svg%3E") top right/auto 100% no-repeat,radial-gradient(ellipse 36px 10px at 3% 0,#fff 78%,transparent 90%),radial-gradient(ellipse 16px 6px at 21% 0,white 80%,transparent 92%);
+ filter:drop-shadow(0 1px 1px #176cb646)
+}
+.category-shortcuts .category-shortcut-label{background:linear-gradient(120deg,#fff,#e3f5ff);border-top:1px solid #fff}
+.category-shortcuts .category-shortcut-arrow{background:linear-gradient(135deg,#de2339,#a81024);color:white;border:1px solid #ffcf61;border-radius:50%;box-shadow:0 2px 4px #95172a26}
+.category-shortcuts .category-shortcut:is(:hover,:focus-visible){border-color:#009eff;box-shadow:0 4px 15px #159fff45}
+@media(prefers-reduced-motion:no-preference){
+ .category-shortcut-art::after{animation:cat-frost 4s ease-in-out infinite alternate}
+ .category-shortcut:nth-child(even) .category-shortcut-art::after{animation-delay:-3s}
+ @keyframes cat-frost{from{opacity:.48}to{opacity:1}}
+}
+@media(max-width:600px){
+ .category-shortcuts .category-shortcut-label{font-size:clamp(11px,3vw,13px);gap:2px;padding-inline:4px}
+ .category-shortcuts .category-shortcut-arrow{width:17px;height:17px;font-size:16px}
+}
+</style>
 </body></html>
