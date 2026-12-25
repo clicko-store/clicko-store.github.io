@@ -4034,4 +4034,38 @@ banner.querySelectorAll('.slides button').forEach((button,i)=>button.addEventLis
  .category-shortcuts .category-shortcut-arrow{width:17px;height:17px;font-size:16px}
 }
 </style>
+<style id="clicko-holiday-nav">
+body>header{
+ --berry:linear-gradient(110deg,#9e0c24,#d31a32);
+ --frost:linear-gradient(140deg,#fff,#d9eeff);
+ background:linear-gradient(105deg,#041042,#0b3068 54%,#031047)!important;
+ box-shadow:inset 0 -1px #86caff99,0 3px 12px #04194c22!important
+}
+body>header .top{
+ background:radial-gradient(circle at 34px 6px,#fff9 1px,transparent 1.6px) 0 0/91px 100%,radial-gradient(circle at 11px 92%,#a8e1ffba 1px,transparent 1.7px) 0 0/127px 100%,radial-gradient(circle at 1px 4px,#ffdc8680 1px,transparent 1.5px) 0 0/153px 100%!important
+}
+body>header .top #navbar-links a.active,body>header .top .top-actions .clicko-header-chat{
+ background:var(--berry)!important;color:white!important;-webkit-text-fill-color:white!important;
+ border-color:#ffdb85!important;box-shadow:inset 0 0 0 1px #ffda77,0 2px 8px #050c3533!important
+}
+body>header .top #navbar-links a.active:after{display:none!important}
+body>header .top #navbar-links a.active svg,body>header .top .clicko-header-chat svg{color:#fff5d6!important}
+body>header .top .top-actions :is(.clicko-header-cart,.navbar-toggle){
+ background:#102d5c!important;color:#fff!important;border:1px solid #93caff!important;box-shadow:inset 0 0 10px #4da8ff33!important;border-radius:11px!important;overflow:visible!important
+}
+body>header .top .top-actions .clicko-cart-count{background:#bb1028!important;color:white!important;border:1px solid #ffda77!important;box-shadow:0 1px 3px #00194560}
+body>header .top .top-actions :is(.contact-phone,.navbar-search){
+ background:var(--frost)!important;color:#0a3260!important;border-color:#9cd5ff!important
+}
+body>header .top .top-actions .navbar-search{padding-right:3px!important}
+body>header .top .top-actions .navbar-search button{
+ background:#11386a!important;color:white!important;border-radius:9px!important;box-shadow:inset 0 0 0 1px #9dd5ff!important
+}
+body>header .top .top-actions :is(button,a):hover,body>header .top .navbar-search:focus-within{box-shadow:0 0 0 1px #ffdd8c,0 0 9px #ffdb7755!important}
+body>header .top :is(a,button):focus-visible{outline:2px solid #ffc95e!important;outline-offset:2px}
+@media(max-width:1100px){
+ body>header .top #navbar-links.navbar-open{background:linear-gradient(#f6fcff,#e4f4ff)!important;border:1px solid #9dd6ff!important}
+ body>header .top #navbar-links.navbar-open a:not(.active){color:#10376a!important;-webkit-text-fill-color:#10376a!important;background:transparent!important}
+}
+</style>
 </body></html>
