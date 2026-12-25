@@ -1960,7 +1960,7 @@ function draw(){
   document.getElementById('clicko-active-category-label').textContent=selectionLabel;
   clearCategory.setAttribute('aria-label','ดูทุกหมวด');
  }
- const q=document.getElementById('q').value.trim().toLowerCase(),cond=document.getElementById('condition').value,sort=document.getElementById('sort').value;let list=clickoFilterCatalogItems(products,{category,catalogType,query:q,condition:cond,availability,sort,brand:document.getElementById('brand').value});document.getElementById('count').textContent=`${list.length} รายการ`;document.getElementById('empty').hidden=list.length>0;grid.innerHTML=list.map(p=>`<article class="card ${p.condition==='มือ2'?'clicko-item-used':'clicko-item-new'}"><div class="clicko-condition-banner ${p.condition==='มือ2'?'used':'new'}"><span class="condition-symbol" aria-hidden="true">${p.condition==='มือ2'?'↺':'✦'}</span><span class="clicko-condition-text"><strong>${p.condition==='มือ2'?'มือ 2':'มือ 1'}</strong><small>${p.condition==='มือ2'?'สินค้ามือสอง':'สินค้าใหม่'}</small></span></div><a class="pic" data-pid="${esc(p.id)}" href="${esc(p.search)}" target="_blank" title="ค้นหารูปสินค้ารุ่นนี้"><i class="ice-stars" aria-hidden="true"></i>${p.image?`<img src="${esc(p.image)}" loading="lazy" alt="${esc(p.name)}">${clickoIsManufacturerPhoto(p)?'<small class="manufacturer-label">ภาพจากผู้ผลิต · ภาพประกอบ</small>':''}`:icon()+'<small>ยังไม่มีภาพตรงรุ่นที่ยืนยันแล้ว</small>'}</a><div class="info"><div class="tags">${clickoStockStatus(p)==='sold'?'<span class="tag sold">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="tag reserved">จองแล้ว</span>':'')}</div><div class="sub">${esc(p.sub)}</div><div class="name">${esc(p.name)}</div><div class="specs">${esc(clickoSpecs(p))}</div><div class="warranty">${esc(clickoWarrantyLabel(p))}${p.note?' · '+esc(p.note):''}</div><div class="bottom"><div class="price ${clickoStockStatus(p)==='sold'?'unpriced':''}">${clickoStockStatus(p)==='sold'?'ขายแล้ว':((typeof p.price==='number'&&Number.isFinite(p.price))?'฿'+p.price.toLocaleString('th-TH'):'สอบถามราคา')}</div>${clickoStockStatus(p)==='sold'?'<span class="ask sold-button">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="ask reserved-button">จองแล้ว</span>':(clickoCanOrder(p)?'<button type="button" class="ask clicko-order-btn" data-order-sku="'+esc(p.id)+'">สั่งซื้อ / สอบถาม ↗</button>':'<a class="ask" href="https://www.facebook.com/sippavit.gomarn/" target="_blank" rel="noopener noreferrer">สอบถามสต๊อกกับร้าน ↗</a>'))}</div>${clickoCartButton(p)}</div></article>`).join('')}
+ const q=document.getElementById('q').value.trim().toLowerCase(),cond=document.getElementById('condition').value,sort=document.getElementById('sort').value;let list=clickoFilterCatalogItems(products,{category,catalogType,query:q,condition:cond,availability,sort,brand:document.getElementById('brand').value});document.getElementById('count').textContent=`${list.length} รายการ`;document.getElementById('empty').hidden=list.length>0;grid.innerHTML=list.map(p=>`<article class="card ${p.condition==='มือ2'?'clicko-item-used':'clicko-item-new'}"><div class="clicko-condition-banner ${p.condition==='มือ2'?'used':'new'}"><span class="condition-symbol" aria-hidden="true">${p.condition==='มือ2'?'↺':'✦'}</span><span class="clicko-condition-text"><strong>${p.condition==='มือ2'?'มือ 2':'มือ 1'}</strong><small>${p.condition==='มือ2'?'สินค้ามือสอง':'สินค้าใหม่'}</small></span></div><a class="pic" data-pid="${esc(p.id)}" href="${esc(p.search)}" target="_blank" title="ค้นหารูปสินค้ารุ่นนี้"><i class="ice-stars" aria-hidden="true"></i>${p.image?`<img crossorigin="anonymous" src="${esc(p.image)}" loading="lazy" alt="${esc(p.name)}">${clickoIsManufacturerPhoto(p)?'<small class="manufacturer-label">ภาพจากผู้ผลิต · ภาพประกอบ</small>':''}`:icon()+'<small>ยังไม่มีภาพตรงรุ่นที่ยืนยันแล้ว</small>'}</a><div class="info"><div class="tags">${clickoStockStatus(p)==='sold'?'<span class="tag sold">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="tag reserved">จองแล้ว</span>':'')}</div><div class="sub">${esc(p.sub)}</div><div class="name">${esc(p.name)}</div><div class="specs">${esc(clickoSpecs(p))}</div><div class="warranty">${esc(clickoWarrantyLabel(p))}${p.note?' · '+esc(p.note):''}</div><div class="bottom"><div class="price ${clickoStockStatus(p)==='sold'?'unpriced':''}">${clickoStockStatus(p)==='sold'?'ขายแล้ว':((typeof p.price==='number'&&Number.isFinite(p.price))?'฿'+p.price.toLocaleString('th-TH'):'สอบถามราคา')}</div>${clickoStockStatus(p)==='sold'?'<span class="ask sold-button">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="ask reserved-button">จองแล้ว</span>':(clickoCanOrder(p)?'<button type="button" class="ask clicko-order-btn" data-order-sku="'+esc(p.id)+'">สั่งซื้อ / สอบถาม ↗</button>':'<a class="ask" href="https://www.facebook.com/sippavit.gomarn/" target="_blank" rel="noopener noreferrer">สอบถามสต๊อกกับร้าน ↗</a>'))}</div>${clickoCartButton(p)}</div></article>`).join('')}
 
 // Product details use the current inventory record, never a guessed product specification.
 const detailDialog=document.getElementById('product-detail');
@@ -2254,7 +2254,7 @@ clickoLoadAdminRows();
    const used=p.condition==='มือ2'||p.condition==='มือ 2';
    const age=Date.now()-Date.parse(p.created_at||'');
    const ribbon=age>=0 && age<=3*86400000?'<span class="ice-new">NEW</span>':'';
-   return '<article class="spotlight-card"><a class="spotlight-link" href="?product='+encodeURIComponent(p.id)+'" data-sku="'+esc(p.id)+'" aria-label="ดูรายละเอียด '+esc(p.name)+'"><div class="spotlight-visual"><i class="ice-stars" aria-hidden="true"></i>'+'<span class="spotlight-placeholder" aria-hidden="true">'+(symbols[p.category]||'▦')+'</span>'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<small class="'+(used?'spotlight-used':'spotlight-new')+'">'+(used?'มือ 2':'มือ 1')+'</small>'+ribbon+'</div><div class="spotlight-details"><span class="spotlight-cat">'+esc(p.category)+'</span><span class="spotlight-name">'+esc(p.name)+'</span>'+(spec?'<span class="spotlight-spec">'+esc(spec)+'</span>':'')+'<span class="spotlight-price">฿'+p.price.toLocaleString('th-TH')+'</span><span class="spotlight-action">ดูรายละเอียดสินค้า ↗</span></div></a></article>';
+   return '<article class="spotlight-card"><a class="spotlight-link" href="?product='+encodeURIComponent(p.id)+'" data-sku="'+esc(p.id)+'" aria-label="ดูรายละเอียด '+esc(p.name)+'"><div class="spotlight-visual"><i class="ice-stars" aria-hidden="true"></i>'+'<span class="spotlight-placeholder" aria-hidden="true">'+(symbols[p.category]||'▦')+'</span>'+(p.image?'<img crossorigin="anonymous" src="'+esc(p.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<small class="'+(used?'spotlight-used':'spotlight-new')+'">'+(used?'มือ 2':'มือ 1')+'</small>'+ribbon+'</div><div class="spotlight-details"><span class="spotlight-cat">'+esc(p.category)+'</span><span class="spotlight-name">'+esc(p.name)+'</span>'+(spec?'<span class="spotlight-spec">'+esc(spec)+'</span>':'')+'<span class="spotlight-price">฿'+p.price.toLocaleString('th-TH')+'</span><span class="spotlight-action">ดูรายละเอียดสินค้า ↗</span></div></a></article>';
   }).join('');
   grid.closest('.spotlight').hidden=selected.length===0;
  }
@@ -4089,4 +4089,63 @@ body::before{
  .category-shortcut:nth-child(3n){--ice-delay:-7s}
 }
 </style>
+<script id="clicko-card-framing">
+(()=>{
+// Measure white and transparent margins on a small copy, once per cover URL.
+function bounds(img){
+ const s=180, cv=document.createElement('canvas'), w=img.naturalWidth,h=img.naturalHeight;
+ if(!(w&&h))return null;
+ const nx=cv.width=Math.max(1,Math.round(w*s/Math.max(w,h))),ny=cv.height=Math.max(1,Math.round(h*s/Math.max(w,h)));
+ const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,nx,ny);ctx.drawImage(img,0,0,nx,ny);
+ const d=ctx.getImageData(0,0,nx,ny).data;
+ let l=nx,t=ny,r=-1,b=-1,n=0;
+ for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+  const j=4*(x+nx*y);
+  if(Math.min(d[j],d[j+1],d[j+2])>=243)continue;
+  l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x);b=Math.max(b,y);n++;
+ }
+ if(n<32)return null;
+ return [Math.max(0,l-2)/nx,Math.max(0,t-2)/ny,Math.min(nx,r+3)/nx,Math.min(ny,b+3)/ny];
+}
+function framing(w,h,box,W,H){
+ if(!box||!W||!H)return null;
+ const [l,t,r,b]=box,k=Math.min(W/w,H/h),x=w*k,y=h*k;
+ const fill=Math.max((r-l)*x/W,(b-t)*y/H);
+ if(fill>=.82)return null;
+ const z=Math.min(2.35,.94/fill);
+ return {z,dx:(.5-(l+r)/2)*x*z,dy:(.5-(t+b)/2)*y*z};
+}
+const cache=new Map();
+const selector='#grid .pic img,#spotlight-products .spotlight-visual img';
+function fit(i){
+ if(!i.complete||!i.naturalWidth||!i.isConnected)return;
+ const url=i.currentSrc||i.src;
+ if(!cache.has(url)){
+  try{cache.set(url,bounds(i))}catch{cache.set(url,null)}
+ }
+ const style=getComputedStyle(i);
+ const [l,t,r,b]=[style.paddingLeft,style.paddingTop,style.paddingRight,style.paddingBottom].map(parseFloat);
+ const W=i.clientWidth-l-r,H=i.clientHeight-t-b;
+ if(W<=0||H<=0)return;
+ const f=framing(i.naturalWidth,i.naturalHeight,cache.get(url),W,H);
+ if(!f){
+  i.style.removeProperty('scale');i.style.removeProperty('translate');i.style.removeProperty('transform-origin');return;
+ }
+ i.style.transformOrigin=(l+W/2)+'px '+(t+H/2)+'px';
+ i.style.translate=f.dx+'px '+f.dy+'px';
+ i.style.scale=String(f.z);
+}
+const size=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(e=>fit(e.target))):null;
+function watch(i){if(i.matches(selector)){size?.observe(i);fit(i)}}
+document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)watch(e.target)},true);
+document.addEventListener('error',e=>{
+ const i=e.target;
+ if(i instanceof HTMLImageElement&&i.matches(selector)&&i.hasAttribute('crossorigin')){
+  e.stopImmediatePropagation();
+  const url=i.src;i.removeAttribute('crossorigin');i.src=url;
+ }
+},true);
+document.querySelectorAll(selector).forEach(watch);
+})();
+</script>
 </body></html>
