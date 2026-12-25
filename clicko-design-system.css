@@ -64,3 +64,52 @@ td,th{border-color:#e8e8e8}
  .clicko-mobile-bottom .clicko-mobile-icon{width:23px!important;height:23px!important;display:block!important;flex:none!important;color:inherit!important;stroke:currentColor!important;fill:none!important;opacity:1!important}
  .clicko-mobile-bottom > button:active,.clicko-mobile-bottom > a:active{background:#eaeaea!important}
 }
+
+/* Seasonal header only. Keep both decorative layers behind controls. */
+body>header:has(.xmas-hat){isolation:isolate}
+@media (hover:hover){
+ body>header:has(.xmas-hat) .top #navbar-links a:hover,
+ body>header:has(.xmas-hat) .top .top-actions a.clicko-header-chat:hover{
+  box-shadow:inset 0 0 0 1px #ffda77,0 0 10px #ffda7759!important
+ }
+}
+@media (prefers-reduced-motion:no-preference){
+ body>header:has(.xmas-hat)::before,
+ body>header:has(.xmas-hat)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1
+ }
+ body>header:has(.xmas-hat)::before{
+  background:
+   radial-gradient(circle at 13% 20%,#fff9 1.2px,transparent 1.8px) 0 0/193px 104px,
+   radial-gradient(circle at 57% 68%,#cbebff88 1px,transparent 1.6px) 0 0/127px 76px,
+   radial-gradient(circle at 81% 43%,#fffa 1.4px,transparent 2px) 0 0/293px 148px;
+  animation:clicko-fall 9s linear infinite
+ }
+ body>header:has(.xmas-hat)::after{
+  background:
+   radial-gradient(ellipse 5px 1px at 22% 15%,#fff,transparent),
+   radial-gradient(ellipse 1px 5px at 22% 15%,#fff,transparent),
+   radial-gradient(ellipse 5px 1px at 78% 87%,#ffe6ac,transparent),
+   radial-gradient(ellipse 1px 5px at 78% 87%,#ffe6ac,transparent);
+  background-size:411px 100%;animation:clicko-stars 3.7s ease-in-out infinite alternate
+ }
+ body>header .top .logo:has(.xmas-hat){animation:clicko-halo 3s ease-in-out infinite alternate}
+ body>header:has(.xmas-hat) .top .top-actions a.clicko-header-chat{position:relative;overflow:hidden!important}
+ body>header:has(.xmas-hat) .top .top-actions a.clicko-header-chat::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,#fff4 50%,transparent 68%);
+  animation:clicko-sheen 10s ease-in-out -6s infinite
+ }
+ @media(max-width:760px){
+  body>header:has(.xmas-hat)::before{opacity:.55}
+  body>header:has(.xmas-hat)::after{background-size:310px 100%}
+ }
+}
+@keyframes clicko-fall{
+ 0%{background-position:0 0,0 0,0 0}
+ 50%{background-position:12px 52px,-8px 38px,16px 74px}
+ 100%{background-position:0 104px,0 76px,0 148px}
+}
+@keyframes clicko-stars{0%,48%{opacity:.1}25%{opacity:.56}100%{opacity:.75}}
+@keyframes clicko-halo{from{filter:drop-shadow(0 0 2px #67cdff00)}to{filter:drop-shadow(0 0 6px #67cdff66)}}
+@keyframes clicko-sheen{0%,90%{transform:translateX(-105%)}100%{transform:translateX(105%)}}
