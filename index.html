@@ -1781,7 +1781,7 @@ body>header .top .logo.clicko-keys-logo.clicko-logo-2026 .xmas-hat{width:34px!im
 
 </section><aside id="service-ticker" aria-label="บริการร้าน CLICKO">
 <img width="32" height="32" alt="" src="data:image/webp;base64,UklGRqQBAABXRUJQVlA4IJgBAACQCACdASowADAAPqlInkqmJCKhqrVcAMAVCWkAA+eHHtaCPen4WGtQOjalMbTz04q1HHpTyDaWQbKfoRGx5aUjc/+WbMiP7zwZZrx+AAD+/tdmrJxZb0Rk88xZ+7S3LKQMgMZUuilJ3ya9bzgYWFIpsVUGkYIRw3x76mhYOtbKR7XDllzjTvie2hfcroT5/TFp93J1L9q1QQdNbP6g+saydiK1qiVa7MaWX4f8XL+JUl5l7+M8ZmwdVOZp/Lx63Fmwo5lIRDhIqzFvjha5xIiwr32WIZPBu7+cSBnJ/uWr/4Pmb2JN/g77G4yz5gG6jWv9jMLiG8OpWsL8sb9ZpUj7LY6UpmAr9rQppwQ16NuBnMPA+PXlLdeiFOw3WE1l+H2Md1UOQ97ozRYKGBd+sOPqrTIbBtc/KGZZylnliIblDeJpmJ69FgSRkbn434Hotqzhk0EbRKgLReUq46/30M2f1biIOynIlvofHpzDceRAMBpuWKHOK7vjJmf9Y31wrGhPtQstutLQ1T+BDxduoBRCbbIZbYwQAAA=">
-<div class="service-lines"><div class="service-track"><div class="service-group"><span>รับซื้อ • เทิร์น • แลกเปลี่ยน Gaming Gear และ PC Parts</span><span>นัดรับ รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว</span><span>ส่งด่วนในกรุงเทพฯ • ส่งพัสดุทั่วไทย</span><span>ผ่อนกับร้านได้ • รับสินค้าเมื่อผ่อนครบ</span></div><div class="service-group" aria-hidden="true"><span>รับซื้อ • เทิร์น • แลกเปลี่ยน Gaming Gear และ PC Parts</span><span>นัดรับ รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว</span><span>ส่งด่วนในกรุงเทพฯ • ส่งพัสดุทั่วไทย</span><span>ผ่อนกับร้านได้ • รับสินค้าเมื่อผ่อนครบ</span></div></div></div>
+<svg class="ticker-hat" aria-hidden="true" viewBox="0 0 42 32"><path fill="#ef3548" d="M8 17Q26 -12 33 13L37 21L28 17L27 24Z"/><path fill="white" d="M4 17Q13 10 29 19Q33 23 28 27Q14 20 6 25Q1 24 4 17"/><circle cx="36" cy="21" r="5" fill="white"/></svg><div class="service-lines"><div class="service-track"><div class="service-group"><span>รับซื้อ • เทิร์น • แลกเปลี่ยน Gaming Gear และ PC Parts</span><span>นัดรับ รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว</span><span>ส่งด่วนในกรุงเทพฯ • ส่งพัสดุทั่วไทย</span><span>ผ่อนกับร้านได้ • รับสินค้าเมื่อผ่อนครบ</span></div><div class="service-group" aria-hidden="true"><span>รับซื้อ • เทิร์น • แลกเปลี่ยน Gaming Gear และ PC Parts</span><span>นัดรับ รัชดา 36 / BTS รัชโยธิน / MRT ลาดพร้าว</span><span>ส่งด่วนในกรุงเทพฯ • ส่งพัสดุทั่วไทย</span><span>ผ่อนกับร้านได้ • รับสินค้าเมื่อผ่อนครบ</span></div></div></div>
 </aside><section class="category-shortcuts" aria-labelledby="category-shortcuts-title">
  <div class="shop-head"><h2 id="category-shortcuts-title">หมวดหมู่สินค้า</h2><a href="#catalog" data-open-catalog="">ดูสินค้าทั้งหมด <span aria-hidden="true">→</span></a></div>
  <div class="category-shortcuts-grid">
@@ -3965,4 +3965,37 @@ banner.querySelectorAll('.slides button').forEach((button,i)=>button.addEventLis
  }
 })();
 </script>
+<style id="clicko-ice-ticker">
+#service-ticker{
+ position:relative;isolation:isolate;overflow:hidden;gap:9px;padding:7px 12px;
+ border:1px solid #66c6ff;border-radius:14px;color:#0d376d;
+ background:linear-gradient(90deg,#b2e5ff,transparent 10%,transparent 91%,#bce9ff),linear-gradient(180deg,#d2f0ff,#f6fcff 48%,#e1f5ff);
+ box-shadow:inset 0 0 0 2px #ffffffa6,0 3px 12px #089fff21
+}
+#service-ticker::before,#service-ticker::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
+}
+#service-ticker::before{
+ background:radial-gradient(ellipse 35px 9px at 0 0,white 85%,transparent 96%),radial-gradient(ellipse 19px 5px at 36px 0,white 85%,transparent 97%),radial-gradient(ellipse 42px 8px at 100% 0,white 85%,transparent 96%),radial-gradient(ellipse 24px 5px at calc(100% - 40px) 0,white 85%,transparent 97%);
+ filter:drop-shadow(0 1px 1px #78caff80)
+}
+#service-ticker::after{
+ background:radial-gradient(circle at 14px 6px,#fff 1.5px,transparent 2px) 0 0/93px 100%,radial-gradient(circle at 38px 86%,#fff 1.5px,transparent 2px) 0 0/119px 100%;
+ animation:ice-ticker-glints 4s ease-in-out infinite alternate
+}
+@keyframes ice-ticker-glints{from{opacity:.32}to{opacity:1}}
+#service-ticker img{mix-blend-mode:normal;filter:drop-shadow(0 2px 2px #11487833)}
+#service-ticker .ticker-hat{position:absolute;top:1px;left:8px;width:20px;height:17px;transform:rotate(-28deg);pointer-events:none;filter:drop-shadow(0 1px 1px #08427c55)}
+#service-ticker .service-lines{mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 16px),transparent)}
+#service-ticker .service-group span::after{
+ width:17px;height:17px;margin:0 18px;vertical-align:-3px;border-radius:0;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%230b8be3' stroke-width='2.8' fill='none' stroke-linecap='round'%3E%3Cpath id='s' d='M20 2v36M15 6l5 5 5-5M15 34l5-5 5 5'/%3E%3Cuse href='%23s' transform='rotate(60 20 20)'/%3E%3Cuse href='%23s' transform='rotate(120 20 20)'/%3E%3C/g%3E%3C/svg%3E")
+}
+@media(max-width:600px){
+ #service-ticker{padding:7px 7px 7px 9px;gap:5px}
+ #service-ticker .ticker-hat{left:6px;width:17px}
+ #service-ticker .service-group span::after{margin:0 13px;width:15px;height:15px}
+}
+@media(prefers-reduced-motion:reduce){#service-ticker::after{animation:none}}
+</style>
 </body></html>
