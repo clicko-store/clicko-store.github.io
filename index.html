@@ -1826,7 +1826,58 @@ const shortcutCategories=shortcutCards.map(link=>link.dataset.openCatalog);
 const requestedCategory=new URLSearchParams(location.search).get('category');
 let category=shortcutCards.find(link=>link.getAttribute('href')==='?category='+requestedCategory+'#catalog')?.dataset.openCatalog||'ทั้งหมด';
 const categories=clickoCatalogCategories(products);
-const chips=document.getElementById('chips'),grid=document.getElementById('grid');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function icon(){return '<svg viewBox="0 0 48 48"><rect x="8" y="11" width="32" height="23" rx="3"/><path d="M4 38h40M18 34v4m12-4v4"/></svg>'}function clickoWarrantyLabel(p){const w=String(p.warranty||'').trim();if(/^15\s*วัน$/i.test(w))return 'ประกันร้าน 15 วัน';if(/^\d{1,2}\/\d{4}$/.test(w))return 'ประกันถึง '+w+' (โปรดยืนยันประเภทประกันกับร้าน)';return w?'ประกัน: '+w:'สอบถามการรับประกัน';}function clickoSpecs(p){
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function icon(){return '<svg viewBox="0 0 48 48"><rect x="8" y="11" width="32" height="23" rx="3"/><path d="M4 38h40M18 34v4m12-4v4"/></svg>'}
+function clickoThaiDay(){
+ return Math.floor((Date.now()+7*3600000)/86400000)*86400000;
+}
+function clickoWarrantyInfo(raw,today=clickoThaiDay()){
+ const w=String(raw||'').trim();
+ const shop=w.match(/^(?:ประกันร้าน\s*)?(15|30)\s*วัน$/);
+ if(shop)return ['ประกันร้าน '+shop[1]+' วัน'];
+ if(/^(lt|life[- ]?time)$/i.test(w))return ['ประกันตลอดอายุ'];
+ const iso=w.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ const date=w.match(/^(?:(\d{1,2})\/)?(\d{1,2})\/(\d{4})(?:\s+(benq))?$/i);
+ const fallback=[w?clickoWarrantyLabel({warranty:w}):'สอบถามประกัน','','neutral'];
+ if(!iso&&!date)return fallback;
+ const [y,m,d]=iso?[+iso[1],+iso[2],+iso[3]]:[+date[3],+date[2],date[1]?+date[1]:null];
+ const last=new Date(Date.UTC(y,m,0)).getUTCDate();
+ if(y<1900||y>2200||m<1||m>12||(d!==null&&(d<1||d>last)))return fallback;
+ const pad=n=>String(n).padStart(2,'0');
+ const label='ประกันถึง '+(d?pad(d)+'/':'')+pad(m)+'/'+y+(date?.[4]?' '+date[4]:'');
+ const now=new Date(today);
+ let months=(y-now.getUTCFullYear())*12+m-now.getUTCMonth()-1;
+ if(d && d<Math.min(now.getUTCDate(),last))months--;
+ if(months<0)return ['หมดประกันแล้ว',label,'neutral'];
+ if(!months){
+  if(!d)return ['ครบกำหนดเดือนนี้',label+' · เช็กวันกับร้าน','soon'];
+  const days=(Date.UTC(y,m-1,d)-today)/86400000;
+  return [days?'เหลือ '+days+' วัน':'หมดวันนี้',label,'soon'];
+ }
+ const years=Math.floor(months/12),rem=months%12;
+ const duration=[years?years+' ปี':'',rem?rem+' เดือน':''].filter(Boolean).join(' ');
+ return [(d?'เหลือ ':'เหลือ ≈ ')+duration,label];
+}
+function clickoWarrantyBadge(raw){
+ const [title,subtitle,tone='normal']=clickoWarrantyInfo(raw);
+ return '<div class="warranty" data-warranty="'+esc(raw)+'" data-tone="'+tone+'"><span class="warranty-pill"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3.5 5.5V11c0 5 3.5 8.5 8.5 11 5-2.5 8.5-6 8.5-11V5.5Z"/></svg>'+esc(title)+'</span><span class="warranty-date">'+esc(subtitle)+'</span></div>';
+}
+(function refreshWarrantyDates(){
+ let day=clickoThaiDay();
+ function sync(){
+  const current=clickoThaiDay();
+  if(day===current)return;
+  day=current;
+  document.querySelectorAll('#grid [data-warranty]').forEach(el=>el.outerHTML=clickoWarrantyBadge(el.dataset.warranty));
+ }
+ function schedule(){
+  sync();
+  setTimeout(schedule,day+86400000-7*3600000-Date.now()+100);
+ }
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('pageshow',sync);
+ schedule();
+})();
+function clickoWarrantyLabel(p){const w=String(p.warranty||'').trim();if(/^15\s*วัน$/i.test(w))return 'ประกันร้าน 15 วัน';if(/^\d{1,2}\/\d{4}$/.test(w))return 'ประกันถึง '+w+' (โปรดยืนยันประเภทประกันกับร้าน)';return w?'ประกัน: '+w:'สอบถามการรับประกัน';}function clickoSpecs(p){
  const explicit=String(p.specs||'').trim();
  if(explicit)return explicit.split(/\s*·\s*|\r?\n/).filter(Boolean).slice(0,3).join(' · ');
  const name=String(p.name||'');
@@ -1960,7 +2011,7 @@ function draw(){
   document.getElementById('clicko-active-category-label').textContent=selectionLabel;
   clearCategory.setAttribute('aria-label','ดูทุกหมวด');
  }
- const q=document.getElementById('q').value.trim().toLowerCase(),cond=document.getElementById('condition').value,sort=document.getElementById('sort').value;let list=clickoFilterCatalogItems(products,{category,catalogType,query:q,condition:cond,availability,sort,brand:document.getElementById('brand').value});document.getElementById('count').textContent=`${list.length} รายการ`;document.getElementById('empty').hidden=list.length>0;grid.innerHTML=list.map(p=>`<article class="card ${p.condition==='มือ2'?'clicko-item-used':'clicko-item-new'}"><div class="clicko-condition-banner ${p.condition==='มือ2'?'used':'new'}"><span class="condition-symbol" aria-hidden="true">${p.condition==='มือ2'?'↺':'✦'}</span><span class="clicko-condition-text"><strong>${p.condition==='มือ2'?'มือ 2':'มือ 1'}</strong><small>${p.condition==='มือ2'?'สินค้ามือสอง':'สินค้าใหม่'}</small></span></div><a class="pic" data-pid="${esc(p.id)}" href="${esc(p.search)}" target="_blank" title="ค้นหารูปสินค้ารุ่นนี้"><i class="ice-stars" aria-hidden="true"></i>${p.image?`<img crossorigin="anonymous" src="${esc(p.image)}" loading="lazy" alt="${esc(p.name)}">${clickoIsManufacturerPhoto(p)?'<small class="manufacturer-label">ภาพจากผู้ผลิต · ภาพประกอบ</small>':''}`:icon()+'<small>ยังไม่มีภาพตรงรุ่นที่ยืนยันแล้ว</small>'}</a><div class="info"><div class="tags">${clickoStockStatus(p)==='sold'?'<span class="tag sold">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="tag reserved">จองแล้ว</span>':'')}</div><div class="sub">${esc(p.sub)}</div><div class="name">${esc(p.name)}</div><div class="specs">${esc(clickoSpecs(p))}</div><div class="warranty">${esc(clickoWarrantyLabel(p))}${p.note?' · '+esc(p.note):''}</div><div class="bottom"><div class="price ${clickoStockStatus(p)==='sold'?'unpriced':''}">${clickoStockStatus(p)==='sold'?'ขายแล้ว':((typeof p.price==='number'&&Number.isFinite(p.price))?'฿'+p.price.toLocaleString('th-TH'):'สอบถามราคา')}</div>${clickoStockStatus(p)==='sold'?'<span class="ask sold-button">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="ask reserved-button">จองแล้ว</span>':(clickoCanOrder(p)?'<button type="button" class="ask clicko-order-btn" data-order-sku="'+esc(p.id)+'">สั่งซื้อ / สอบถาม ↗</button>':'<a class="ask" href="https://www.facebook.com/sippavit.gomarn/" target="_blank" rel="noopener noreferrer">สอบถามสต๊อกกับร้าน ↗</a>'))}</div>${clickoCartButton(p)}</div></article>`).join('')}
+ const q=document.getElementById('q').value.trim().toLowerCase(),cond=document.getElementById('condition').value,sort=document.getElementById('sort').value;let list=clickoFilterCatalogItems(products,{category,catalogType,query:q,condition:cond,availability,sort,brand:document.getElementById('brand').value});document.getElementById('count').textContent=`${list.length} รายการ`;document.getElementById('empty').hidden=list.length>0;grid.innerHTML=list.map(p=>`<article class="card ${p.condition==='มือ2'?'clicko-item-used':'clicko-item-new'}"><div class="clicko-condition-banner ${p.condition==='มือ2'?'used':'new'}"><span class="condition-symbol" aria-hidden="true">${p.condition==='มือ2'?'↺':'✦'}</span><span class="clicko-condition-text"><strong>${p.condition==='มือ2'?'มือ 2':'มือ 1'}</strong><small>${p.condition==='มือ2'?'สินค้ามือสอง':'สินค้าใหม่'}</small></span></div><a class="pic" data-pid="${esc(p.id)}" href="${esc(p.search)}" target="_blank" title="ค้นหารูปสินค้ารุ่นนี้"><i class="ice-stars" aria-hidden="true"></i>${p.image?`<img crossorigin="anonymous" src="${esc(p.image)}" loading="lazy" alt="${esc(p.name)}">${clickoIsManufacturerPhoto(p)?'<small class="manufacturer-label">ภาพจากผู้ผลิต · ภาพประกอบ</small>':''}`:icon()+'<small>ยังไม่มีภาพตรงรุ่นที่ยืนยันแล้ว</small>'}</a><div class="info"><div class="tags">${clickoStockStatus(p)==='sold'?'<span class="tag sold">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="tag reserved">จองแล้ว</span>':'')}</div><div class="sub">${esc(p.sub)}</div><div class="name">${esc(p.name)}</div><div class="specs">${esc(clickoSpecs(p))}</div>${p.note?`<div class="specs">${esc(p.note)}</div>`:""}${clickoWarrantyBadge(p.warranty)}<div class="bottom"><div class="price ${clickoStockStatus(p)==='sold'?'unpriced':''}">${clickoStockStatus(p)==='sold'?'ขายแล้ว':((typeof p.price==='number'&&Number.isFinite(p.price))?'฿'+p.price.toLocaleString('th-TH'):'สอบถามราคา')}</div>${clickoStockStatus(p)==='sold'?'<span class="ask sold-button">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="ask reserved-button">จองแล้ว</span>':(clickoCanOrder(p)?'<button type="button" class="ask clicko-order-btn" data-order-sku="'+esc(p.id)+'">สั่งซื้อ / สอบถาม ↗</button>':'<a class="ask" href="https://www.facebook.com/sippavit.gomarn/" target="_blank" rel="noopener noreferrer">สอบถามสต๊อกกับร้าน ↗</a>'))}</div>${clickoCartButton(p)}</div></article>`).join('')}
 
 // Product details use the current inventory record, never a guessed product specification.
 const detailDialog=document.getElementById('product-detail');
@@ -4148,4 +4199,22 @@ document.addEventListener('error',e=>{
 document.querySelectorAll(selector).forEach(watch);
 })();
 </script>
+<style id="clicko-warranty-highlight">
+#catalog #grid .card .info{container-type:inline-size}
+#catalog #grid .card .info .warranty[data-warranty]{
+ display:flex!important;flex-direction:column;align-items:stretch;gap:3px;
+ margin-top:auto!important;padding-top:7px;overflow:visible!important;
+ text-align:center;white-space:normal;overflow-wrap:anywhere;
+}
+#catalog #grid .card .warranty-pill{
+ display:flex;align-items:center;justify-content:center;gap:4px;border-radius:22px;
+ font-size:clamp(11px,8.6cqi,15px);font-weight:700;line-height:1.45;
+ background:#def2ff;color:#103e89;padding:4px 3px;
+}
+#grid .warranty-pill svg{flex:none;width:1.12em;height:1.12em}
+#catalog #grid [data-tone="soon"] .warranty-pill{background:#fff1df;color:#9a440b}
+#catalog #grid [data-tone="neutral"] .warranty-pill{background:#eef2f6;color:#505e71}
+#catalog #grid .card .warranty-date{color:#586578;font-size:clamp(10px,7.5cqi,13px);line-height:1.45;min-height:1.45em}
+#catalog #grid .card .info .bottom{margin-top:0!important}
+</style>
 </body></html>
