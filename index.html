@@ -1857,6 +1857,17 @@ function clickoWarrantyInfo(raw,today=clickoThaiDay()){
  const duration=[years?years+' ปี':'',rem?rem+' เดือน':''].filter(Boolean).join(' ');
  return [(d?'เหลือ ':'เหลือ ≈ ')+duration,label];
 }
+function clickoPackageText(p){
+ return [p.box_status,p.accessory_status].filter(Boolean).join(' · ');
+}
+function clickoPackageRow(p){
+ const label=clickoPackageText(p);
+ if(!label)return '';
+ const icon=p.box_status
+  ? '<path d="M12 2 2.5 7v10l9.5 5 9.5-5V7L12 2ZM3 7l9 5 9-5M12 12v10"/>'+(p.box_status==='ไม่มีกล่อง'?'<path d="M2 22 22 2"/>':'')
+  : '<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>';
+ return '<div class="package-info"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icon+'</svg><span>'+esc(label)+'</span></div>';
+}
 function clickoWarrantyBadge(raw){
  const [title,subtitle,tone='normal']=clickoWarrantyInfo(raw);
  return '<div class="warranty" data-warranty="'+esc(raw)+'" data-tone="'+tone+'"><span class="warranty-pill"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3.5 5.5V11c0 5 3.5 8.5 8.5 11 5-2.5 8.5-6 8.5-11V5.5Z"/></svg>'+esc(title)+'</span><span class="warranty-date">'+esc(subtitle)+'</span></div>';
@@ -2011,7 +2022,7 @@ function draw(){
   document.getElementById('clicko-active-category-label').textContent=selectionLabel;
   clearCategory.setAttribute('aria-label','ดูทุกหมวด');
  }
- const q=document.getElementById('q').value.trim().toLowerCase(),cond=document.getElementById('condition').value,sort=document.getElementById('sort').value;let list=clickoFilterCatalogItems(products,{category,catalogType,query:q,condition:cond,availability,sort,brand:document.getElementById('brand').value});document.getElementById('count').textContent=`${list.length} รายการ`;document.getElementById('empty').hidden=list.length>0;grid.innerHTML=list.map(p=>`<article class="card ${p.condition==='มือ2'?'clicko-item-used':'clicko-item-new'}"><div class="clicko-condition-banner ${p.condition==='มือ2'?'used':'new'}"><span class="condition-symbol" aria-hidden="true">${p.condition==='มือ2'?'↺':'✦'}</span><span class="clicko-condition-text"><strong>${p.condition==='มือ2'?'มือ 2':'มือ 1'}</strong><small>${p.condition==='มือ2'?'สินค้ามือสอง':'สินค้าใหม่'}</small></span></div><a class="pic" data-pid="${esc(p.id)}" href="${esc(p.search)}" target="_blank" title="ค้นหารูปสินค้ารุ่นนี้"><i class="ice-stars" aria-hidden="true"></i>${p.image?`<img crossorigin="anonymous" src="${esc(p.image)}" loading="lazy" alt="${esc(p.name)}">${clickoIsManufacturerPhoto(p)?'<small class="manufacturer-label">ภาพจากผู้ผลิต · ภาพประกอบ</small>':''}`:icon()+'<small>ยังไม่มีภาพตรงรุ่นที่ยืนยันแล้ว</small>'}</a><div class="info"><div class="tags">${clickoStockStatus(p)==='sold'?'<span class="tag sold">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="tag reserved">จองแล้ว</span>':'')}</div><div class="sub">${esc(p.sub)}</div><div class="name">${esc(p.name)}</div><div class="specs">${esc(clickoSpecs(p))}</div>${p.note?`<div class="specs">${esc(p.note)}</div>`:""}${clickoWarrantyBadge(p.warranty)}<div class="bottom"><div class="price ${clickoStockStatus(p)==='sold'?'unpriced':''}">${clickoStockStatus(p)==='sold'?'ขายแล้ว':((typeof p.price==='number'&&Number.isFinite(p.price))?'฿'+p.price.toLocaleString('th-TH'):'สอบถามราคา')}</div>${clickoStockStatus(p)==='sold'?'<span class="ask sold-button">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="ask reserved-button">จองแล้ว</span>':(clickoCanOrder(p)?'<button type="button" class="ask clicko-order-btn" data-order-sku="'+esc(p.id)+'">สั่งซื้อ / สอบถาม ↗</button>':'<a class="ask" href="https://www.facebook.com/sippavit.gomarn/" target="_blank" rel="noopener noreferrer">สอบถามสต๊อกกับร้าน ↗</a>'))}</div>${clickoCartButton(p)}</div></article>`).join('')}
+ const q=document.getElementById('q').value.trim().toLowerCase(),cond=document.getElementById('condition').value,sort=document.getElementById('sort').value;let list=clickoFilterCatalogItems(products,{category,catalogType,query:q,condition:cond,availability,sort,brand:document.getElementById('brand').value});document.getElementById('count').textContent=`${list.length} รายการ`;document.getElementById('empty').hidden=list.length>0;grid.innerHTML=list.map(p=>`<article class="card ${p.condition==='มือ2'?'clicko-item-used':'clicko-item-new'}"><div class="clicko-condition-banner ${p.condition==='มือ2'?'used':'new'}"><span class="condition-symbol" aria-hidden="true">${p.condition==='มือ2'?'↺':'✦'}</span><span class="clicko-condition-text"><strong>${p.condition==='มือ2'?'มือ 2':'มือ 1'}</strong><small>${p.condition==='มือ2'?'สินค้ามือสอง':'สินค้าใหม่'}</small></span></div><a class="pic" data-pid="${esc(p.id)}" href="${esc(p.search)}" target="_blank" title="ค้นหารูปสินค้ารุ่นนี้"><i class="ice-stars" aria-hidden="true"></i>${p.image?`<img crossorigin="anonymous" src="${esc(p.image)}" loading="lazy" alt="${esc(p.name)}">${clickoIsManufacturerPhoto(p)?'<small class="manufacturer-label">ภาพจากผู้ผลิต · ภาพประกอบ</small>':''}`:icon()+'<small>ยังไม่มีภาพตรงรุ่นที่ยืนยันแล้ว</small>'}</a><div class="info"><div class="tags">${clickoStockStatus(p)==='sold'?'<span class="tag sold">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="tag reserved">จองแล้ว</span>':'')}</div><div class="sub">${esc(p.sub)}</div><div class="name">${esc(p.name)}</div><div class="specs">${esc(clickoSpecs(p))}</div>${p.note?`<div class="specs">${esc(p.note)}</div>`:""}${clickoPackageRow(p)}${clickoWarrantyBadge(p.warranty)}<div class="bottom"><div class="price ${clickoStockStatus(p)==='sold'?'unpriced':''}">${clickoStockStatus(p)==='sold'?'ขายแล้ว':((typeof p.price==='number'&&Number.isFinite(p.price))?'฿'+p.price.toLocaleString('th-TH'):'สอบถามราคา')}</div>${clickoStockStatus(p)==='sold'?'<span class="ask sold-button">ขายแล้ว</span>':(clickoStockStatus(p)==='reserved'?'<span class="ask reserved-button">จองแล้ว</span>':(clickoCanOrder(p)?'<button type="button" class="ask clicko-order-btn" data-order-sku="'+esc(p.id)+'">สั่งซื้อ / สอบถาม ↗</button>':'<a class="ask" href="https://www.facebook.com/sippavit.gomarn/" target="_blank" rel="noopener noreferrer">สอบถามสต๊อกกับร้าน ↗</a>'))}</div>${clickoCartButton(p)}</div></article>`).join('')}
 
 // Product details use the current inventory record, never a guessed product specification.
 const detailDialog=document.getElementById('product-detail');
@@ -2057,7 +2068,7 @@ function openProductDetail(id){
  '<div class="clicko-detail-purchase">'+clickoCartButton(p)+
  '<button type="button" class="clicko-detail-chat" data-shop-chat-sku="'+esc(p.id)+'" aria-haspopup="dialog">ถามร้าน</button></div>'+
  '<div class="clicko-detail-heading">ข้อมูลสินค้า</div>'+
- '<dl class="clicko-detail-fields">'+detailField('หมวดหมู่',p.category)+detailField('ประเภท',p.sub&&p.sub!==p.category?p.sub:'ไม่ระบุ')+detailField('สภาพ',p.condition)+detailField('ประกัน',clickoWarrantyLabel(p))+'</dl>'+
+ '<dl class="clicko-detail-fields">'+detailField('หมวดหมู่',p.category)+detailField('ประเภท',p.sub&&p.sub!==p.category?p.sub:'ไม่ระบุ')+detailField('สภาพ',p.condition)+(clickoPackageText(p)?detailField('กล่องและอุปกรณ์',clickoPackageText(p)):'')+detailField('ประกัน',clickoWarrantyLabel(p))+'</dl>'+
  '<div class="clicko-detail-heading">สเปกและรายละเอียด</div>'+
  '<p class="clicko-detail-description">'+esc(specs||'ยังไม่มีข้อมูลสเปกเพิ่มเติม กรุณาสอบถามร้าน')+'</p>'+
  '<div class="clicko-detail-heading">สภาพสินค้า / อุปกรณ์ที่มี</div>'+
@@ -2204,7 +2215,7 @@ function clickoApplyAdminRows(){
  // Admin/Supabase is the sole inventory source; never resurrect embedded products.
  const merged=clickoAdminRows.filter(p=>!p.is_hidden).map(p=>({
   id:p.sku,name:clickoDisplayProductName(p),category:p.category||'อื่นๆ',sub:p.sub||'',condition:p.condition||'มือ2',
-  price:p.price===null?null:Number(p.price),warranty:p.warranty||'',sold:!!p.sold,
+  price:p.price===null?null:Number(p.price),box_status:p.box_status,accessory_status:p.accessory_status,warranty:p.warranty||'',sold:!!p.sold,
   is_hidden:false,stock_status:p.stock_status||(p.sold?'sold':'available'),
   created_at:p.created_at||null,specs:p.specs||'',note:p.note||'',
   image:p.image||(clickoGalleryPhotos.get(String(p.sku))||[])[0]||(p.manufacturer_image_verified?p.manufacturer_image_url:'')||'',
@@ -2244,7 +2255,7 @@ async function clickoLoadAdminRows(){
    console.error('Clicko catalog rendering error',renderError);
    const fallback=clickoAdminRows.filter(p=>!p.is_hidden).map(p=>({
     id:p.sku,name:p.name,category:p.category||'อื่นๆ',sub:p.sub||'',condition:p.condition||'มือ2',
-    price:p.price==null?null:Number(p.price),warranty:p.warranty||'',sold:!!p.sold,
+    price:p.price==null?null:Number(p.price),box_status:p.box_status,accessory_status:p.accessory_status,warranty:p.warranty||'',sold:!!p.sold,
     stock_status:p.stock_status||(p.sold?'sold':'available'),created_at:p.created_at||null,
     specs:p.specs||'',note:p.note||'',image:p.image||'',
     search:'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.name+' product')
@@ -4201,6 +4212,13 @@ document.querySelectorAll(selector).forEach(watch);
 </script>
 <style id="clicko-warranty-highlight">
 #catalog #grid .card .info{container-type:inline-size}
+#catalog #grid .card .info .package-info{
+ display:flex;align-items:center;gap:.36em;margin-top:auto;padding-top:6px;
+ color:#526b84;font-size:clamp(11px,7.6cqi,14px);font-weight:500;line-height:1.45;
+ overflow-wrap:anywhere;text-align:left;
+}
+#grid .package-info svg{width:1.28em;height:1.28em;flex:none}
+#catalog #grid .card .info .package-info + .warranty[data-warranty]{margin-top:0!important}
 #catalog #grid .card .info .warranty[data-warranty]{
  display:flex!important;flex-direction:column;align-items:stretch;gap:3px;
  margin-top:auto!important;padding-top:7px;overflow:visible!important;

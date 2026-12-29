@@ -10,6 +10,8 @@ create table if not exists public.clicko_products (
  condition text not null default 'มือ2',
  price numeric(12,2),
  warranty text not null default '',
+ box_status text check (box_status in ('มีกล่อง', 'ไม่มีกล่อง', 'กล่องมีตำหนิ')),
+ accessory_status text check (accessory_status in ('อุปกรณ์ครบ', 'อุปกรณ์ไม่ครบ', 'เฉพาะตัวสินค้า')),
  sold boolean not null default false,
  specs text not null default '',
  note text not null default '',
