@@ -355,7 +355,12 @@ async function clickoSuggestSku(){
   notice('ไม่สามารถสร้าง SKU ได้: '+err.message);
  }
 }
-function edit(p){editing=p?.sku||null;visible('editor',true);visible('mobile-add',false);$('editor-title').textContent=editing?'แก้ไขสินค้า '+editing:'เพิ่มสินค้าใหม่';fields.forEach(k=>$(k).value=p?.[k]??(k==='stock_status'?'available':''));clickoRefreshSubtypeCatalog();$('manufacturer_image_verified').checked=!!p?.manufacturer_image_verified;$('sku').readOnly=!!editing;$('stock_status').value=p?.stock_status||(p?.sold?'sold':'available');$('box-search').href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent((p?.name||'')+' retail box packaging');$('photo').value='';$('extra-photos').value='';$('preview').src=p?.image||'';visible('preview',!!p?.image);$('remove').disabled=!editing;$('remove').textContent=p?.is_hidden?'นำกลับมาแสดง':'ซ่อนจากหน้าร้าน';renderPhotoGallery();if(!editing){clickoSkuVerified=false;$('sku').value='';void clickoSuggestSku();}else{$('sku-hint').textContent='รหัสสินค้าเดิม';$('save').disabled=false;}$('editor').scrollIntoView({behavior:'smooth'});}
+function edit(p){editing=p?.sku||null;visible('editor',true);visible('mobile-add',false);$('editor-title').textContent=editing?'แก้ไขสินค้า '+editing:'เพิ่มสินค้าใหม่';fields.forEach(k=>$(k).value=p?.[k]??(k==='stock_status'?'available':''));
+ if(!editing){
+  $('box_status').value='มีกล่อง';
+  $('accessory_status').value='อุปกรณ์ครบ';
+ }
+ clickoRefreshSubtypeCatalog();$('manufacturer_image_verified').checked=!!p?.manufacturer_image_verified;$('sku').readOnly=!!editing;$('stock_status').value=p?.stock_status||(p?.sold?'sold':'available');$('box-search').href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent((p?.name||'')+' retail box packaging');$('photo').value='';$('extra-photos').value='';$('preview').src=p?.image||'';visible('preview',!!p?.image);$('remove').disabled=!editing;$('remove').textContent=p?.is_hidden?'นำกลับมาแสดง':'ซ่อนจากหน้าร้าน';renderPhotoGallery();if(!editing){clickoSkuVerified=false;$('sku').value='';void clickoSuggestSku();}else{$('sku-hint').textContent='รหัสสินค้าเดิม';$('save').disabled=false;}$('editor').scrollIntoView({behavior:'smooth'});}
 const STOCK_LABELS={available:'พร้อมขาย',reserved:'จองแล้ว',sold:'ขายแล้ว'};
 function stockStatus(p){return ['available','reserved','sold'].includes(p.stock_status)?p.stock_status:(p.sold?'sold':'available');}
 function stockOptions(selected){return Object.keys(STOCK_LABELS).map(k=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+STOCK_LABELS[k]+'</option>').join('');}
